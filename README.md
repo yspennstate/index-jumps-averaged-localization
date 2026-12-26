@@ -9,3 +9,17 @@ In every even dimension d≥2 we construct a path of ergodic nearest-neighbor Ha
 Paper: [index-jumps-averaged-localization.pdf](index-jumps-averaged-localization.pdf)
 
 DOI: [10.5281/zenodo.25653078](https://doi.org/10.5281/zenodo.25653078)
+
+## Files
+
+- `index-jumps-averaged-localization.tex`, `index-jumps-averaged-localization.pdf`: the paper
+- `figures.py`: computes the data and draws the data figures (Python 3, NumPy, Matplotlib)
+- `degrees.csv`, `derivatives.csv`, `functional_calculus.csv`, `ordering.csv`, `tails.csv`, `transfer.csv`: the data behind the figures
+- `index-jumps-averaged-localization.notation.json`: the symbol map for the table of notation
+
+## Reproducing the figures
+
+    python figures.py
+    pdflatex index-jumps-averaged-localization.tex
+    pdflatex index-jumps-averaged-localization.tex
+    pdflatex index-jumps-averaged-localization.tex
