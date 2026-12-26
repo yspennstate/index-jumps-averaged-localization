@@ -1,0 +1,1162 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,longtable,graphicx,tikz}
+\usepackage[colorlinks=true,allcolors=black]{hyperref}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\TT}{\mathcal{T}}
+\newcommand{\HS}{\mathrm{HS}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ran}{Ran}
+\DeclareMathOperator{\sgn}{sgn}
+
+\colorlet{sea}{blue!55!teal!80!black}
+\colorlet{rust}{red!65!orange!75!black}
+\tikzset{fig/.style={font=\small,>=stealth,line cap=round},
+ sealine/.style={sea,thick},neg/.style={rust,thick}}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\R}{\mathbb R}
+\newcommand{\st}{\widetilde\tau}
+\newcommand{\Ch}{\operatorname{Ch}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ind}{\operatorname{Ind}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\bT}{\mathbb T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\figpdf}[1]{\includegraphics[width=.94\linewidth]{#1.pdf}}
+\renewcommand{\topfraction}{.89}
+\renewcommand{\textfraction}{.09}
+\title{Index jumps for nearest-neighbor and chiral\\
+Hamiltonians with bounded critical moments}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{December 2026}
+\DeclareMathSizes{10}{10}{8}{6}
+\pagestyle{plain}
+\begin{document}
+\begin{abstract}
+In every even dimension $d\ge2$ we construct a path of ergodic nearest-neighbor Hamiltonians whose absolute index drops from one to zero while the averaged $d$-th displacement moment of the Fermi projection stays bounded. Almost surely at each time the spectral subspace near zero is spanned by eigenvectors of simple eigenvalues. The neighborhood depends on time and may be a gap. In every odd dimension at least three a chiral path has the same jump with a complete exponentially localized eigenbasis and simple eigenvalues simultaneously at all times almost surely. The moment bound then holds for all bounded Borel functions of norm at most one, with the supremum inside the average. Both paths can be smooth in operator norm, uniformly in the sample. Conversely, under convergence in probability of the entries of the flattened Hamiltonian, the lower limit of the absolute index change is bounded by a dimensional constant times the critical moment lost at infinity.
+\end{abstract}
+\maketitle
+\thispagestyle{plain}
+\raggedbottom
+\section{Introduction}\label{s:intro}
+\noindent\textbf{Main theorem.}\leavevmode\phantomsection\label{def:leading}
+For every $d\ge2$ there is a smooth path of bounded ergodic lattice Hamiltonians on $\Z^d$ with a fixed finite number of orbitals per site and a gap at zero except at one time. The absolute Fredholm index of the compression in \eqref{eq:pair} is one before that time and zero thereafter. Write $P_t$ for the negative spectral projection. In even dimensions the hopping is nearest-neighbor and
+\[
+ \sup_{0\le t\le1}\sum_{z\in\Z^d}|z|^d\,\E\|(P_t)_{0z}\|_{\HS}^2<\infty .
+\]
+Here $\E$ denotes expectation and $\|\cdot\|_{\HS}$ the Hilbert--Schmidt norm. Almost surely at every time there is a neighborhood of zero with pure point spectral type and simple eigenvalues. Before the transition this neighborhood may be empty of spectrum. In odd dimensions one may take a chiral Hamiltonian with hopping bounded by $C\exp[-cr/\log(2+r)]$ at distance $r$. Almost surely at all times it admits a complete exponentially localized eigenbasis with simple eigenvalues. The bound above holds with the squared norm replaced by its supremum for $f(H_t)$ over all Borel $|f|\le1$. In both constructions zero is almost surely never an eigenvalue.
+
+The distinction is between a uniform bound on the averaged $d$-th displacement moment and uniform smallness of its tails. These estimates concern kernels of spectral functions and require no interpretation in terms of particle transport. A copy of the initial system on a lattice of spacing $L$ contributes a factor $L^d$ to the weight and a factor $L^{-d}$ to the probability of seeing the copy at the origin. The index survives on that lattice until the scales accumulate. Conversely, \cref{t:cost} gives a lower bound on the moment that must escape at an index jump.
+
+In even dimensions we realize long effective bonds by chains of auxiliary orbitals. The essential estimate is for the occupied projection of the full Hamiltonian. In odd dimensions a choice of energies ordered by the future removal of the orbitals prevents level crossings. In each case the successive deformations have summable variation (parametrization by accumulated length gives a Lipschitz extension across their limit). A choice of scales and speeds gives smooth paths. See \cref{t:plane,t:odd} and \cref{s:smooth}.
+
+
+\subsection*{Antecedents}
+Jean Bellissard, A.~van Elst and Hermann Schulz-Baldes
+\cite[Theorem~1(ii),(iv)]{BES} distinguished quantization under a Sobolev condition at one energy from the plateau result involving localization on an interval and continuity points of the density of states. For ergodic Landau Hamiltonians Fran\c cois Germinet, Abel Klein and Jeffrey Schenker \cite[(2.19), (2.22)--(2.27)]{GKS} introduced related sums with a different power of the kernel norm and local control in parameter space.
+Jacob Shapiro \cite[Definitions~2.7--2.8, Theorem~2.10]{Sh} proved continuity for a metric on a class of deterministic mobility-gapped insulators.
+Tom Stoiber \cite[Definition~1.1, Theorem~1.1, Corollary~6.1]{St} proved distributional continuity under uniform fractional-moment hypotheses and local constancy in the ergodic case. In our chiral example even the diagonal resolvent violates the requisite estimate.
+
+Emil Prodan, Bryan Leung and Jean Bellissard \cite[Theorem~2]{PLB} and Prodan and Schulz-Baldes \cite[Theorems~1.1 and~5.1]{PS} give index formulas and Sobolev continuity results in even and odd dimensions. We use fixed-operator formulas to evaluate generators. Our continuity argument uses the angular dependence of the Dirac phase and a weighted square sum of entries.
+Chao-Ming Jian, Zheng-Cheng Gu and Xiao-Liang Qi \cite[(3)--(4)]{JGQ} related mean squared flat-band hopping to the energy of a sphere map. Bastien Lapierre, Titus Neupert and Luka Trifunovic \cite[(1)--(3)]{LNT} constructed topologically localized insulators. Lapierre, Trifunovic, Neupert and Piet Brouwer \cite[(2), (S9)]{LTNB} used two blocks of a localized basis change in the chiral case. We vary one such block on successively sparser lattices. Assigning energies by the future time of removal from the lattice prevents crossings at \emph{any} time.
+
+Swingle and McGreevy \cite[\S5, (5.3)--(5.4), Table~1]{SM} give a planar Chern band folding protocol that freezes one sublattice and can be repeated in the other direction. Chu, Zhu and Gorshkov \cite[(10)--(11), Figs.~10--11]{CZG} use successive directional decimations for a chiral superconductor. Chan, Xie, Wong and Po \cite[(18)--(21)]{CXWP} formulate an exponentially local change of basis separating a rescaled Chern projector from a product sector. Andrews, Reiss, Harper and Roy \cite[\S III]{ARHR} study numerically how localization length changes as orbitals are removed. Here we construct a gapped finite-range interpolation with exact endpoints in all the required dimensions and iterate it on nested random translates. The nearest-neighbor estimate and the simultaneous ordering of the chiral energies concern this infinite iteration.
+
+The noncommutative Peller theorem of Schulz-Baldes and Stoiber \cite[Theorem~3.2.1]{SS} already yields the compactness and commutator continuity needed for stability, by the dyadic argument in \cref{r:peller}. Our direct proof by angular separation also measures the cost of a jump.
+
+\begin{remark}[Which continuity?]\label{r:print}\leavevmode\phantomsection\label{def:quote}
+Page and equation references to Prodan's two articles refer to version 2 on arXiv.
+The assertions after (71) and (79) of \cite[pp.~12--13]{P14} concern invariance under continuous deformations within the localized algebra in the Gelfand--Naimark--Segal (GNS) norm. In (41)--(42) the exponential constants may depend on the element. In this topology even paths of unitaries with continuous inverses and paths of orthogonal projections can change their pairings. See \cref{r:gns} for the failure of joint continuity and the distinction from fixed-argument quantization.
+\end{remark}
+
+\begin{remark}[Which neighborhood?]\label{r:regular}\leavevmode\phantomsection\label{def:regular}
+Corollary~5.12 of \cite[v2, p.~42]{P11} assumes (109)--(111) and almost sure finite degeneracy near the Fermi energy. We test it with a neighborhood allowed to depend on the parameter. Our planar example has range one, a common Lipschitz constant for all entries by the family norm bound, and even the positive squared-commutator bound of (44) at zero in place of (111). At the only gap closing, zero is a limit of simple eigenvalues and the spectral subspace near zero has pure point spectral type. Under this reading the conclusion of constancy fails.
+
+Simplicity of the point eigenvalues on a fixed interval at each prescribed time can also be imposed. This says nothing about continuous spectral multiplicity. A common interval of pure point spectral type remains a separate question. Indeed the unperturbed example has absolutely continuous bands approaching zero (\cref{r:window}). The Fredholm criterion of \cite[Theorem~5.11]{P11} holds, but its application requires closed range (\cref{r:fred}).
+\end{remark}
+
+The issue is the strength of particular averaged estimates. We do not address the affine deformations through localized regions of \cite[Corollaries~12--13]{P14} or the classification of phases under a uniform mobility-gap hypothesis.
+
+\section{Statements and conventions}\label{s:main}
+\leavevmode\phantomsection\label{def:space}
+Let $d\ge1$ and $K\ge1$ be integers. Use $\Z,\R,\C$ for the integers, real and complex numbers. Let $\HH=\ell^2(\Z^d;\C^K)$, and let $(\Omega,\PP)$ carry an ergodic measure-preserving action $\theta$ of $\Z^d$. Write $\omega$ for a sample and $\E$ for expectation. Ergodicity means that invariant events have probability zero or one. \leavevmode\phantomsection\label{def:actions}For $a\in\Z^d$ let $\theta_a$ act on samples. On $\HH$ write $T_a\psi(x)=\psi(x-a)$. Covariance means
+$A_{\theta_a\omega}=T_a A_\omega T_a^*$.
+Here $x,y\in\Z^d$ are sites, $z$ denotes displacement, $j$ indexes a coordinate or orbital, and $A_{xy}$ is a fiber block of $A_\omega$. Families are measurable in their entries. We suppress the sample $\omega$ when convenient. Hamiltonians $H$ are bounded self-adjoint and covariant. \leavevmode\phantomsection\label{def:fam}Paths of Hamiltonians $H$, written $t\mapsto H_t$, in the examples are parametrized on $[0,1]$ and Lipschitz for $\|A\|_{\rm fam}=\sup_\omega\|A_\omega\|$. The transition time is $t_*$. \leavevmode\phantomsection\label{def:gap}A gap means a sample-independent open interval about zero free of spectrum at the specified time. Pure point spectral type on an interval means that the corresponding spectral subspace is the closed span of its eigenvectors. It may be zero. Simplicity means multiplicity one of each eigenvalue.
+
+\leavevmode\phantomsection\label{def:moment}
+Write $[A,B]=AB-BA$ and $X_j$ for position in coordinate $j$, $\partial_j A=-i[X_j,A]$, and
+\[
+ \TT(A)=\E\tr A_{00},\qquad
+ M_p(A;R)=\sum_{z\in\Z^d,\ |z|>R}|z|^p\E\|A_{0z}\|_{\HS}^2
+ \quad (p,R\ge0).
+\]
+The cases $M_2$ and $M_d$ are the second and critical moments. We use Euclidean length $|\cdot|$ and operator norm $\|\cdot\|$. On blocks the Hilbert--Schmidt norm satisfies $\|B\|_{\HS}^2=\tr(B^*B)$ with unnormalized matrix trace. On Hilbert space $\Tr$ denotes the full trace, so $\|B\|_{\HS}^2=\Tr(B^*B)$ there. In particular
+$M_2(P;0)=\sum_j\TT([X_j,P]^*[X_j,P])$ for projections $P$, interpreted by squared columns and covariance. \leavevmode\phantomsection\label{def:constants}Positive constants $C,C',c$ may change. A subscript as in $C_d$ records dimension dependence. Uniform estimates are independent of stage and sample. For positive comparison functions, $O$ denotes a bounded ratio, $o$ a ratio tending to zero and $\asymp$ two-sided bounds by positive constants.
+
+\leavevmode\phantomsection\label{def:fermi}
+Use $I$ for the identity, $\id_S$ for the indicator of a set $S$, and $A^*$ for the adjoint. At Fermi energy zero put
+$P=\id_{(-\infty,0)}(H)$ and $Q=2P-I$. Denote the corresponding operators along a path by $P_t,Q_t$.
+\leavevmode\phantomsection\label{def:grades}Class A imposes no symmetry. In class AIII a fixed on-site grading $J=\diag(I,-I)$ anticommutes with $H$. We assume almost surely no zero eigenvector in this class. Only on this event is the convention for the sign at zero immaterial. Then $JQJ=-Q$ and
+$Q=\left(\begin{smallmatrix}0&U^*\\U&0\end{smallmatrix}\right)$
+with $U$ unitary from the plus to the minus sector. We identify the two equal-size fibers by fixed bases.
+
+\leavevmode\phantomsection\label{def:dirac}
+Use an extra spin space with a tuple $\gamma$ of irreducible Hermitian Clifford generators $\gamma_j$ satisfying $\gamma_j\gamma_k+\gamma_k\gamma_j=2\delta_{jk}I$. Tensor identities are suppressed. \leavevmode\phantomsection\label{def:phase}Write $\gamma\cdot v=\sum_j\gamma_jv_j$ for $v\in\R^d$. For $a\in\R^d\setminus\Z^d$ let
+\[
+ F(x)=\gamma\cdot(x-a)/|x-a|,\qquad E=(I+F)/2 .
+\]
+In even dimension $G$ denotes a spin grading anticommuting with each $\gamma_j$. \leavevmode\phantomsection\label{def:index}Write $\Ran$ for range. Our index $\cI$ is the Fredholm index $\ind$ (kernel dimension minus cokernel dimension) of
+\begin{equation}\label{eq:pair}
+ \begin{cases}
+ (PFP)_{-+}:\Ran P|_{G=+1}\longrightarrow\Ran P|_{G=-1},
+        &d\ \text{even, A},\\
+ EUE:\Ran E\longrightarrow\Ran E,&d\ \text{odd, AIII}.
+ \end{cases}
+\end{equation}
+\leavevmode\phantomsection\label{def:sign}
+We choose orientations so that in dimension two the Chern number is
+$2\pi i\,\TT(P[\partial_1P,\partial_2P])$
+and in dimension three the periodic winding is
+$(24\pi^2)^{-1}\int_{\bT^3}\tr(U^*\dd U)^3$.
+The latter reverses the coefficient in \cite[(1)]{PS} for $d=3$ with the same momentum orientation. Replacing $F$ by $-F$ in odd dimension interchanges complementary compressions, whose indices sum to zero when the commutator is compact. In one dimension we use ordinary winding. Only absolute values matter in other dimensions.
+
+\leavevmode\phantomsection\label{def:spin}In the plane choose $\gamma_1=X,\gamma_2=Y,G=Z$ in the standard Pauli convention. Thus $F_{-+}$ is multiplication by $((x_1-a_1)+i(x_2-a_2))/|x-a|$. In dimension one take $\gamma_1=1$. With the plane waves of \cref{s:fold}, $e^{ik}$ acts by the left shift, of half-line index $+1$. In dimension three use the Hardy projection complementary to the one giving \cite[(1)]{PS} in these oriented momentum coordinates.
+
+\begin{theorem}[Critical tails]\label{t:stable}\leavevmode\phantomsection\label{def:tail}
+At each parameter $t$, $M_d(Q_t;0)<\infty$ gives almost sure Fredholmness in \eqref{eq:pair} and a deterministic index. On a parameter space with metric $\dist$, suppose the entries of $Q_t$ vary continuously in probability and at every $s$
+\begin{equation}\label{eq:tail}
+ \lim_{R\to\infty}\lim_{\epsilon\downarrow0}
+ \sup_{\dist(t,s)<\epsilon}M_d(Q_t;R)=0 .
+\end{equation}
+Then $\cI$ is locally constant. A locally bounded moment of order $d+\eta$ for any $\eta>0$ suffices in place of \eqref{eq:tail}.
+\end{theorem}
+
+\begin{theorem}[Nearest neighbors in even dimension]\label{t:plane}\leavevmode\phantomsection\label{def:planar}
+For every $d=2m\ge2$ there is a class A path on $\Z^d$ with fixed finite $K$, only on-site and nearest-neighbor matrix elements and $\sup_t M_d(P_t;0)<\infty$. Its absolute index is one for $t<t_*$ and zero for $t\ge t_*$. In the plane the initial Chern number is $-1$. There is a gap except at $t_*$. Almost surely, simultaneously for all times, zero is never an eigenvalue and some neighborhood of zero has pure point spectral type with all eigenvalues simple. Before $t_*$ this neighborhood may be empty of spectrum. At $t_*$ infinitely many eigenvalues approach zero. One can further arrange that for each fixed time, almost surely every eigenvalue in $(-1/2,1/2)$ is simple.
+\end{theorem}
+
+\begin{theorem}[Pure point spectral type in odd dimension]\label{t:odd}\leavevmode\phantomsection\label{def:all}
+For each odd $d\ge3$ and $0<\alpha<1$ there is a class AIII path as above, with fixed finite fiber and
+$\|(H_t)_{xy}\|\le C\exp(-c|x-y|^\alpha)$ uniformly.
+It is gapped except at $t_*$. Its absolute index equals one before $t_*$ and zero from $t_*$ on. The initial three-dimensional winding is $-1$. Almost surely, simultaneously for all times, every eigenvalue is simple, zero is not an eigenvalue and there is a complete exponentially localized eigenbasis. The exponential rate may depend on time. Moreover
+\begin{equation}\label{eq:all}
+ \sup_t\sum_z(1+|z|)^d\,\E\!
+ \sup_{\substack{f:\R\to\C\ {\rm Borel}\\ \|f\|_\infty\le1}}
+ \|f(H_t)_{0z}\|_{\HS}^2<\infty .
+\end{equation}
+For each smaller nonnegative power the tails vanish uniformly in time.
+\end{theorem}
+The examples use ordinary translations. Their common probability space has a dyadic factor. In particular we make no independent-site assumption on the hopping.
+
+\section{Angular separation and compact defects}\label{s:stable}
+\begin{proof}[Proof of \cref{t:stable}]
+Condition \eqref{eq:tail} itself implies finite critical moment at $s$ by taking $t=s$ and adding back finitely many terms.
+\leavevmode\phantomsection\label{def:angle}
+Partition the directions $\nu_x=(x-a)/|x-a|$ by half-open cubes of side $\delta\in(0,1)$ in $\R^d$. Call cubes near if their grid indices differ by at most one in every coordinate. In a near block of $[F,Q]$ subtract the same constant Clifford vector from both multipliers. Taking the vector from one of the cubes and using $\|\gamma\cdot v\|=|v|$ gives block norm at most $4\sqrt d\,\delta$. There are at most $3^d$ near blocks per row and column. Cauchy--Schwarz on block rows, then summation over columns, gives total norm at most $4\sqrt d\,3^d\delta$. Keeping whole blocks here is important.
+
+If the pair $x,x+z$ is far, the directions differ by at least $\delta$. Adding and subtracting the shorter vector divided by the longer length gives
+\[
+ \delta\le |\nu_x-\nu_{x+z}|\le
+ 2|z|/\max(|x-a|,|x+z-a|).
+\]
+For $z\ne0$ the ball so obtained contains at most $C_d\delta^{-d}|z|^d$ possible starts. The squared Hilbert--Schmidt norm of the far part with $|z|>R$ thus has expectation at most
+$C\delta^{-d}M_d(Q;R)$ by covariance and summation of nonnegative terms, including the fixed spin factor. The rest of the far part has finite support. For each fixed $\delta$ the far part is almost surely Hilbert--Schmidt. Taking countably many $\delta\downarrow0$ proves compactness.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[fig]
+\fill[sea!9] (0,0)--(-15:3) arc(-15:15:3)--cycle;
+\draw[sealine,->] (0,0)--(2.8,.35) node[right] {$x-a$};
+\draw[neg,->] (0,0)--(1.45,1.75) node[above] {$x+z-a$};
+\draw[->] (2.8,.35)--(1.45,1.75) node[midway,above right] {$z$};
+\draw[dashed] (0,0) circle (.83);
+\draw[thick] (7:.83)--(50:.83);
+\node[left] at (0,0) {$a$};
+\node[anchor=west] at (4.6,1.25) {near blocks of norm $O(\delta)$};
+\node[anchor=west] at (4.6,.45) {count starts for far blocks};
+\node[anchor=west] at (4.6,-.35) {$|x-a|\le 2|z|/\delta$};
+\end{tikzpicture}
+\caption{Schematic angular separation. The chord joins the two normalized directions on a rescaled unit circle. Few starting sites allow a short displacement to subtend a large angle.}\label{fig:angle}
+\end{figure}
+
+For convergence in probability in operator norm of the commutators, first make both near parts small. With this mesh fixed, choose $R$ and then the neighborhood of $s$ using \eqref{eq:tail} and Markov's inequality on the two far tails. Only finitely many entries remain. Along any sequence tending to $s$ one may therefore extract a subsequence with almost sure norm convergence of commutators and almost sure entrywise convergence of $Q$. Indeed, impose errors $2^{-j}$ on the first $j$ entries and the commutator with failure probability below $2^{-j}$. Boundedness upgrades entry convergence to weak convergence. Since $Q$ and the limit preserve vector norms, convergence is strong. This also gives strong convergence of both $U$ and $U^*$ in the odd case.
+
+\leavevmode\phantomsection\label{def:defect}
+Write $A$ for either compression extended by zero, $D,D'$ for the source and target projections. The defects
+\[
+ K_1=D-A^*A,\qquad K_2=D'-AA^*
+\]
+are squares $B^*B$ of the parts of the ambient unitary escaping the target, and of its adjoint escaping the source, respectively. In even dimension these parts are $(1-P)FP$ on the two spin sectors, in odd dimension $(1-E)UE$ and $(1-E)U^*E$. They are compact by the commutator calculation since $P$ and $U$ are obtained from $Q$ by affine operations or compression. They converge in norm along the subsequence. For example $(1-P)FP=(1-P)[F,P]$, and a uniformly bounded strongly convergent sequence converges uniformly on the image of the unit ball under a fixed compact operator, by a finite net.
+
+On the source, $A^*A$ is identity minus a compact operator, hence has finite kernel and is bounded below off that kernel. The target gives finite cokernel in the same way. \leavevmode\phantomsection\label{def:defcut}For any $0<r<1$ outside both defect spectra,
+\[
+ \ind A|_{\Ran D}=
+ \Tr\id_{(r,1]}(K_1)-\Tr\id_{(r,1]}(K_2).
+\]
+Indeed, the eigenvalues in $(r,1)$ pair by $A$ and $A^*$, and the eigenvalues at one count the two kernels. The ranks are measurable by spectral calculus and diagonal sums (one can use the singleton one for measurability). Choose $r$ off both limiting spectra for each good sample. Continuous functional calculus across the resulting gap gives norm convergence of the finite-rank projections and eventual equality of ranks, since projections at distance less than one are injective on each other's ranges.
+
+For clarity, a Fredholm operator is locally constant in index because splitting off kernel and cokernel leaves an invertible block, still invertible under small perturbations. Block elimination leaves a finite matrix of fixed dimensions whose index is their difference. Compact perturbations preserve Fredholmness along the straight segment: the inverse on the invertible block extended by zero remains an inverse modulo compacts on both sides. A left inverse modulo compacts gives finite kernel and a lower bound on its orthogonal complement (otherwise a sequence of unit approximate null vectors there has a convergent subsequence by compactness). Apply the same argument to the adjoint.
+
+Changing $a$ changes $F$ by a compact diagonal operator. For odd $d$ use the full operator $EUE+1-E$, for even $d$ the spin block on $P$. The preceding observation gives center independence. Translation therefore leaves the index invariant, so it is almost surely constant by ergodicity. Intersect the good events only at the countably many parameters of the subsequence and its limit. A sequence of different index values tending to $s$ is now impossible. Finally the tail is bounded by $R^{-\eta}M_{d+\eta}(Q;0)$ for $R>0$.
+\end{proof}
+
+\leavevmode\phantomsection\label{def:weight}
+On a compact parameter interval the continuity and tail hypotheses amount to continuity in the norm
+\[
+ \|A\|_{(d)}^2=\sum_z(1+|z|)^d\E\|A_{0z}\|_{\HS}^2 .
+\]
+Indeed split the difference at $R$ and use boundedness on finite sets. Conversely compactness of the image gives a finite norm net with small tails, and the origin row controls all fixed rows by covariance.
+A common first-mean exponential envelope for projections or unitaries thus suffices with unweighted mean-square continuity, since the entries are bounded.
+
+In both examples $Q$ varies strongly at each sample without zero eigenvectors. To see this at a norm limit of Hamiltonians, replace the step by a continuous cutoff in $[-\epsilon,\epsilon]$. The squared error on a vector is bounded by its spectral mass there, in turn bounded by integrating a continuous bump equal to one there and vanishing outside $[-2\epsilon,2\epsilon]$. Pass first to the norm limit for continuous functions and then let $\epsilon$ decrease to zero. The limiting measure has no atom there. Consequently the critical tails must fail at $t_*$ in both examples.
+
+\begin{corollary}\leavevmode\phantomsection\label{def:laws}
+Without ergodicity, under the same continuity and tail hypotheses, the random indices converge in probability as the parameter converges. Their laws converge in total variation.
+\end{corollary}
+\begin{proof}
+Each subsequence has a further subsequence with eventual equality almost surely, by the defect argument before ergodicity was used. Dominated convergence on that subsequence precludes mismatch probabilities bounded away from zero. The difference of the probabilities of membership in any set of integers is bounded by the mismatch probability on the given space.
+\end{proof}
+
+\begin{theorem}[Cost of an index jump]\label{t:cost}\leavevmode\phantomsection\label{def:cost}
+On the same ergodic space let $Q_n\to Q$ entrywise in probability, with finite individual critical moments. For the corresponding indices $i_n,i$,
+\[
+ \liminf_n |i_n-i|\le C_d b,\qquad
+ b=\lim_{R\to\infty}\liminf_n M_d(Q_n;R).
+\]
+In particular, if every $i_n$ differs from $i$, at least $1/C_d$ of the moment escapes.
+\end{theorem}
+\begin{proof}
+Strong convergence gives a lower bound on the number of large singular values. We estimate how many additional ones can arise from the far tail. Assume $b<\infty$ and fix $\delta$ depending only on $d$ so each near part has norm below $1/64$.
+
+\leavevmode\phantomsection\label{def:selection}Choose increasing radii $\rho_j\ge j$ with $\liminf_n M_d(Q_n;\rho_j)\le b+1/j$. For each fixed $j$, take $n_j>n_{j-1}$ (starting with $n_0=0$) so that $M_d(Q_{n_j};\rho_j)\le b+2/j$ and the following tests hold except on an event of probability at most $2^{-j}$. The far part through radius $\rho_j$ must differ from its limit by at most $1/j$ in norm, and each of the first $j$ entries in an enumeration must differ by at most $1/j$. The tests involve finitely many entries once $\rho_j$ is fixed. Thus every sufficiently late index meets the probability requirement and infinitely many meet the moment bound.
+
+By summability the tests eventually succeed almost surely. Work on the common event of eventual success, compact commutators, Hilbert--Schmidt far parts and the specified indices at this countable list of operators. The limit's far tail tends to zero in Hilbert--Schmidt norm. \leavevmode\phantomsection\label{def:remainder}For the approximant's far tail $T_j$ beyond $\rho_j$ and the remaining error $R_j$ we therefore have
+\[
+ [F,Q_{n_j}]-[F,Q]=T_j+R_j,\quad
+ \limsup_j\|R_j\|\le 1/32,\quad
+ \E\|T_j\|_{\HS}^2\le C_d(b+2/j).
+\]
+\leavevmode\phantomsection\label{def:corners}For either escaping block write $C_j,C$ for its values along the subsequence and at the limit. Entry convergence gives strong convergence of the flattenings as before. Both the blocks and their adjoints therefore converge strongly by their product formulas. Moreover
+\[
+ C_j-C=V_j+W_j,\quad
+ \|V_j\|_{\HS}\le\|T_j\|_{\HS},\qquad \limsup_j\|W_j\|\le 1/32 .
+\]
+In even dimension multiply the commutator difference on the left by $(1-P_{n_j})/2$ and restrict the spin. The remaining term acts on the fixed compact commutator and tends to zero in norm. In odd dimension use the appropriate chiral block and $(1-E)[F,U]/2$ or the same expression with $U^*$.
+
+\leavevmode\phantomsection\label{def:counts}Choose $1/2<r<3/4$ outside both limiting singular spectra. Let $N_r$ count singular values strictly above $r$. For each block, eventually
+\[
+ 0\le N_r(C_j)-N_r(C)\le16\|T_j\|_{\HS}^2.
+\]
+For the lower bound convergence is uniform on the finite-dimensional right singular subspace above $r$. For the upper bound split the output and input at the left and right singular subspaces of $C$ above $1/8$. The finite corner converges in norm and the mixed corners tend to zero in norm, using also strong convergence of adjoints. In the complementary corner discard the singular values of the compressed $V_j$ above $1/4$, at rank cost at most $16\|T_j\|_{\HS}^2$. Eventually $\|W_j\|\le1/16$, so what remains there has norm at most $1/8+1/16+1/4=7/16$. Together the two diagonal corners have exactly $N_r(C)$ singular values above $r$, with a uniform gap at $r$ for this sample. Restoring the small mixed corners preserves the count by the min--max principle. Restoring the discarded term of rank $h$ adds at most $h$ to the count, by intersecting any test subspace with its kernel.
+
+The index is the difference of the two counts by the defect formula at $r^2$. Both increments belong to the same interval starting at zero. Thus eventually $|i_{n_j}-i|\le16\|T_j\|_{\HS}^2$ samplewise. Taking lower limits first removes the sample-dependent threshold for eventuality. Taking expectations and applying Fatou's lemma bounds the deterministic subsequence lower limit by $16 C_d b$. The full lower limit is no larger. The argument applies equally to every subsequence.
+\end{proof}
+
+\begin{remark}[Reduction to the Peller estimate]\label{r:peller}
+\leavevmode\phantomsection\label{def:peller}For a convergent sequence and its limit use the finite tracial crossed product $\mathcal M=L^\infty(\Omega)\rtimes\Z^d$ with matrix coefficients, trace $\TT$ and dual torus action. One may first map samples to the countable array of all translated entries with its induced law in a product of compact disks. The shift preserves that law and all operator identities hold almost everywhere there. Bounded covariant operators belong to this representation. Indeed their product Fej\'er means are finite displacement sums, bounded by the same norm by averaging conjugations by diagonal plane waves. Entrywise convergence and domination by the original squared columns imply strong convergence on finite vectors, hence everywhere. The trace of $A^*A$ gives the sum of expected squared block norms in one column, equivalently one row by covariance.
+
+\leavevmode\phantomsection\label{def:dyadic}Let $\Delta_j$ be smooth dyadic displacement cutoffs including a low frequency term, as in \cite[Definition~2.1.1]{SS}. Write $\|A\|_p^p=\TT(|A|^p)$ and take $p=d+2>2$. The operator norm of each cutoff is bounded uniformly on $\mathcal M$ by periodizing dilates of a fixed integrable Fourier kernel. Spectral calculus and bounded overlap on $|z|\asymp 2^j$ give
+\[
+ \sum_{j\ge0}2^{dj}\|\Delta_j A\|_p^p
+ \le C\|A\|_\infty^{p-2}\sum_{j\ge0}2^{dj}\|\Delta_j A\|_2^2
+ \le C'\|A\|_\infty^{p-2}\|A\|_{(d)}^2 .
+\]
+The left side is an equivalent $p$-th power of the Besov norm in $B^{d/p}_{p,p}$. For differences of flattenings the operator norm factor is bounded and the weighted factor tends to zero.
+
+\leavevmode\phantomsection\label{def:hankel}By the interpolation proof of \cite[Theorem~3.2.1]{SS} (see also (3.22), Proposition~3.4.8 and \S5.1 there), this Besov norm bounds the dual trace $L^p$ norm of the Hardy corner $H_A=(1-E)AE$ at the lattice center. Apply the estimate also to $A^*$ for the opposite corner. To identify the trace, in the crossed product by the torus the Fourier projection $e_x$ selects site $x$. Its corner on a coefficient operator is the translated matrix diagonal there. On positive such corners the dual trace is the integrated matrix trace, by the dual trace formula on squares applied to the square root times $e_x$ (its Haar kernel has a character of modulus one). The site projections, diagonal functions and shifts generate all bounded measurable operator fields by finite matrix truncation. Summing corners by normality therefore gives $\E\Tr |H_A|^p$ for the $p$-th power of the norm, including the finite spin trace.
+
+Thus the commutators are compact almost surely and converge in norm in probability by Markov's inequality. A choice of phase at the origin changes only a finite-dimensional block. Moving to our center changes the phase by a compact diagonal. Along almost surely entrywise convergent subsequences the differences of flattenings and their adjoints tend strongly to zero, so either compact correction gives norm convergence of commutators by finite-rank approximation. The subsequence criterion and the defect argument complete this alternative proof of stability.
+\end{remark}
+
+\section{Moving a generator to a sublattice}\label{s:fold}
+\leavevmode\phantomsection\label{def:symbol}
+Write $\dd$ for the exterior differential, with exterior products implicit. Use $\bT^d=\R^d/(2\pi\Z)^d$ with momentum $k=(k_1,\ldots,k_d)$, components $k_j$, and plane waves $e^{ik\cdot x}$, so a row entry at displacement $z$ has multiplier $e^{ik\cdot z}$. Integrals for Parseval and the origin trace use normalized Haar measure, integrals of forms use the ordinary oriented torus. \leavevmode\phantomsection\label{def:gammas}Let $\Gamma_0,\Gamma_j\ (1\le j\le d)$ be irreducible Hermitian Clifford matrices, independent of the index spin. Put
+\begin{equation}\label{eq:h}
+ w(k)=\sum_{j=1}^d(1-\cos k_j),\qquad
+ h(k)=(w(k)-1)\Gamma_0+\sum_j\sin k_j\,\Gamma_j .
+\end{equation}
+\leavevmode\phantomsection\label{def:pauli}In dimension two take $(\Gamma_1,\Gamma_2,\Gamma_0)=(X,Y,Z)$, the Pauli matrices in standard order. In odd dimension $d=2l+1$ the normalized product of all $d+1$ generators gives the chiral grading $J$, with sector size $2^l$. Choose bases in which the lower block of $-\Gamma_0$ is identity. Explicitly one can take the lower blocks of $-\Gamma_j$ to be $i\sigma_j$ for $j\ge1$, with $\sigma_j$ Hermitian Clifford generators on one sector, and the upper blocks their adjoints. In dimension three take $\sigma=(X,Y,Z)$.
+
+\begin{lemma}\label{l:unit}
+In every dimension $d\ge2$, $h$ has a gap and absolute index one, with signed value $-1$ in dimensions two and three.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{def:degree}
+The vector $p(k)=(w-1,\sin k_1,\ldots,\sin k_d)$ never vanishes because $w$ is even integral at simultaneous sine zeros. Write $\rho=|p|$ and $v=p/\rho=(v_0,v')$ with $v_0$ the mass component. The mass coordinate comes first and the sphere has outward orientation. The south pole has unique preimage zero. The derivative in the sine coordinates is the identity there, but their ordered frame at the south pole is negative. Thus $\deg v=-1$.
+
+\leavevmode\phantomsection\label{def:polar}Here is a direct integral justification of the sign. A sufficiently small south cap has a single orientation-reversing inverse branch by the inverse function theorem and compactness away from zero. Multiply the volume form by a radial bump supported in the cap, rescaled to preserve its total integral. The difference pulls back to an exact form. Indeed, in polar angle $\varphi$ from the north pole the difference is a radial density times $\dd\varphi$ and the angular volume form. Integrate the density from zero to $\varphi$ and multiply by the angular form to obtain a primitive. It extends smoothly at both poles: the integral vanishes at both ends and is the $d$-th power of distance to the pole times a smooth function of squared distance, canceling the polar denominator. The integral of its differential on the torus vanishes. The bump integral acquires precisely the minus sign by change of variables.
+
+The flattening has exponential Fourier decay: in a small complex strip the analytic continuation of $\rho^2$ has positive real part by compactness, so the square root exists and contour translation gives exponential decay. The fixed formulas of \cite[Theorem~2, (41)--(42)]{PLB} and \cite[(1)--(2), Theorem~1.1]{PS} apply to the periodic symbols. One may take constant coefficients on the product disorder space with zero twist. Every derivative required in the even formula is bounded, and the odd bound (2) follows from the strip. We use only the magnitude of the odd normalization when orientation may differ.
+
+In two dimensions $P=(I-v\cdot\Gamma)/2$ in mass-first order. The Pauli product gives
+\[\tr P[\partial_1P,\partial_2P]=-(i/2)v\cdot(\partial_1v\times\partial_2v).\]
+The normalized torus trace therefore gives $\deg v$, since $(-i/2)(2\pi i)/(2\pi)^2=1/(4\pi)$. The two-dimensional identification for covariant projections with $M_2<\infty$ is also \cite[Theorem~5.5, (44)--(45)]{P11}, with the flux centered off the lattice up to a compact change.
+
+\leavevmode\phantomsection\label{def:evenform}For $d=2m$ the form $\tr P(\dd P)^{2m}$ on the sphere is rotation invariant by Clifford conjugation. Evaluated at the north pole on the positive frame it is
+\[
+ \frac{(2m)!}{2^{2m+1}}\tr\big((I-\Gamma_0)\Gamma_1\cdots\Gamma_{2m}\big).
+\]
+Indeed the tangent generators anticommute, giving identical contributions from all permutations after alternation. The product omitting $\Gamma_0$ anticommutes with $\Gamma_1$ and is traceless. The full product is central and unitary in the irreducible representation of dimension $2^m$. The modulus is therefore $(2m)!/2^{m+1}$. Multiplying by the sphere area $2^{2m+1}\pi^m m!/(2m)!$ and the absolute coefficient $(2\pi)^{-m}/m!$ from \cite[(42)]{PLB} with normalized torus trace gives one. Pullback multiplies the integral by the degree.
+
+In odd dimension the sphere unitary is $U(v)=v_0 I+i\sum_j v_j\sigma_j$.
+The form $\tr(U^*\dd U)^d$ is rotation invariant. Indeed plane rotations of the Clifford vector are implemented by conjugation with $\exp(\varphi\Gamma_j\Gamma_k/2)$, as follows by differentiating the conjugation. These matrices commute with $J$, hence act by constant left and right unitaries on the lower block. At the north pole the form on the positive frame equals
+$d!\tr(i^d\sigma_1\cdots\sigma_d)$.
+The product commutes with every generator and is a scalar unitary by irreducibility. Its trace has modulus $2^l$. Multiplying by the sphere area $2\pi^{l+1}/l!$ and by $l!/(d!(2\pi)^{l+1})$ gives one. In dimension three the frame value is $6\tr(iX\,iY\,iZ)=12$, giving the stated sign.
+\end{proof}
+
+\begin{lemma}[Finite-range interpolation]\label{l:fold}
+\leavevmode\phantomsection\label{def:interp}
+Group sites in cells of side two. There is a continuous piecewise linear path $a_s$, $0\le s\le1$, of Hermitian finite Laurent matrices from folded $h$ to $h$ on $2\Z^d$ in its own coordinates and $\Gamma_0$ on every other residue. The gap has a common positive lower bound, the range is bounded and the odd path preserves $J$.
+\end{lemma}
+\begin{proof}
+First interpolate the positive scalar multiplying $h$ from one to $1/\rho$. \leavevmode\phantomsection\label{def:stereo}Off the origin write the sphere map in coordinates $v'/(1+v_0)$, where $v'$ is its sine part. Multiply these coordinates by $1-u+u\chi(k)$, $0\le u\le1$, and invert the chart. Here $\chi$ is smooth, one near zero and supported in $|k|<r<\pi/4$. Near the sole singularity the original map is retained exactly. The resulting symbol $b$ equals $\Gamma_0$ outside this ball.
+
+\leavevmode\phantomsection\label{def:sheets}
+For cell momentum $\kappa\in[-\pi,\pi]^d$ the fine momenta are $k=\kappa/2+\pi\mu$ modulo periods, $\mu\in\{0,1\}^d$. Substitution in a plane wave gives the cell vectors $2^{-d/2}(e^{ik\cdot j})_{j\in\{0,1\}^d}$, orthonormal by the finite sign sum. Only $\mu=0$ can meet the ball. \leavevmode\phantomsection\label{def:rotation}With $u(\kappa)$ its vector and $\otimes$ denoting tensor product, folded $b$ is
+\[
+ I\otimes\Gamma_0+u(\kappa)u(\kappa)^*\otimes(b(\kappa/2)-\Gamma_0).
+\]
+Replace $u$ by its normalized linear interpolation to the residue-zero vector $e_0$. Their overlap is $2^{-d/2}$, so the squared norm before normalization is at least $1/2$. The rank-one summand carries $b$, its complement the constant mass. Next change the argument to $\tau\kappa$ for $1/2\le\tau\le1$. The variable term vanishes in a collar of the boundary throughout both moves, so the formulas descend to the torus. Undo the cutoff and normalization on the selected residue.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[fig,scale=.87]
+\foreach \x/\rad/\lab in {0/.68/{folded $b$},4.6/.68/{selected residue},9.2/.34/{rescaled $b$}}{
+\begin{scope}[shift={(\x,0)}]
+\fill[sea!5] (-1.45,-1.45) rectangle (1.45,1.45);
+\draw[sea] (-1.45,-1.45) rectangle (1.45,1.45);
+\filldraw[fill=rust!19,draw=rust,thick] (0,0) circle (\rad);
+\node at (0,1.92) {\lab};
+\end{scope}}
+\draw[->,thick] (1.6,0)--(3,0);
+\draw[->,thick] (6.2,0)--(7.6,0);
+\node at (0,0) {$u$};
+\node at (4.6,0) {$e_0$};
+\node at (9.2,0) {$e_0$};
+\node at (0,-1.95) {$\kappa/2$};
+\node at (4.6,-1.95) {$\kappa/2$};
+\node at (9.2,-1.95) {$\kappa$};
+\end{tikzpicture}
+\caption{The nonconstant part lies strictly inside the folded zone. Its cell vector can be rotated there before its support is contracted. The collar keeps the boundary identifications fixed.}\label{fig:fold}
+\end{figure}
+
+\leavevmode\phantomsection\label{def:fejer}The continuous path on the compact parameter-torus product has minimum gap $g>0$. Subdivide until each subarc oscillates by less than $g/4$ in sup norm. Keep the Laurent endpoints exact and approximate the other nodes within $g/4$ by convolution with products of Fej\'er kernels. These positive normalized trigonometric polynomials concentrate at zero (in one variable their mass off any neighborhood is $O(1/N)$ at order $N$, by the squared geometric sum), so uniform continuity suffices. They preserve Hermiticity and chirality. Linear interpolation now differs from the continuous path by less than $g/2$ by convexity. The finitely many nodes give a fixed range.
+\end{proof}
+
+\leavevmode\phantomsection\label{def:lattice}
+Take uniform compatible residues $a_n\bmod 2^n$, obtained from independent fair binary digits in all coordinates. Set
+\[
+ L=2^n,\quad G_n=a_n+L\Z^d,\quad G_0=\Z^d,\quad
+ m(x)=\sup\{n:x\in G_n\},\qquad n\in\N .
+\]
+Call $G_n$ active at stage $n$. A site retires at $m(x)$.
+The action translates the cosets and all independent identically distributed site marks together. Use the inverse limit of finite residue spaces and the product of the compact mark spaces below. The law is invariant. For ergodicity condition an invariant bounded function on $a_n$ and all marks. Since the factor is invariant, each section at fixed $a_n$ is invariant under $2^n\Z^d$. This subgroup mixes the marks by independence of disjoint cylinders and approximation in $L^2$. Thus the sections are constant and by transitivity equal. These conditional expectations converge in $L^2(\Omega)$ to the function by density of finite cylinders, proving ergodicity. The finite transitive factors also exhibit the failure of mixing of the full action.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[fig]
+\foreach \n/\step in {0/1,1/2,2/4}{
+\begin{scope}[shift={({3.95*\n},0)},scale=.32]
+\foreach \x in {0,...,8}\foreach \y in {0,...,8}{
+\fill[black!32] (\x,\y) circle (2pt);
+\pgfmathtruncatemacro{\active}{mod(\x,\step)+mod(\y,\step)}
+\ifnum\active=0 \fill[sea] (\x,\y) circle (4.1pt);\fi}
+\draw[neg,thick] (0,0) rectangle (\step,\step);
+\node at (4,-1.6) {$L=\step$};
+\end{scope}}
+\end{tikzpicture}
+\caption{One alignment of the nested cosets in dimension two. The marked square represents a half-open cell of area $L^2$. A site fixed before sampling the alignment is active with probability $L^{-2}$.}\label{fig:grid}
+\end{figure}
+
+\leavevmode\phantomsection\label{def:survivors}In particular $\PP(0\in G_n)=L^{-d}$, and almost surely all sites retire in finite time by countability. Cells on $G_n$ start at points of $G_{n+1}$ with offsets $Lj$, $j\in\{0,1\}^d$. This defines the interpolation covariantly without choosing a distinguished cell. \leavevmode\phantomsection\label{def:length}Throughout, a sequence of arcs of summable family-norm variation is parametrized by accumulated length, collapsing constant stretches. Distance is bounded by intervening length, so completion at the accumulation point and linear rescaling give a Lipschitz path.
+
+\section{Nearest-neighbor realization in even dimension}\label{s:plane}
+We prove \cref{t:plane}. Take $d=2m$. There are $2^m$ physical coordinates at each site. \leavevmode\phantomsection\label{def:target}Diagonalize $\Gamma_0$, with signs $\varepsilon_a$ on these coordinates. We first specify a matrix $S$ on these coordinates. Its long bonds will be realized by a Schur complement.
+\leavevmode\phantomsection\label{def:stages}
+At stage $n$ implement $\lambda_n a_s$ on $G_n$ in units of $L=2^n$, with positive decreasing scales to be chosen. The surviving copy of $h$ ends on $G_{n+1}$. After detaching the other sites, change each scalar mass $\lambda_n\varepsilon_a$ there linearly to $\lambda_n\varepsilon_a\xi_{x,a}$, with independent uniform $[1,2]$ marks for every site and component. Freeze these values and shrink the survivors to scale $\lambda_{n+1}$. Earlier frozen entries stay fixed.
+
+\subsection{Chains and their transfer}
+\leavevmode\phantomsection\label{def:chain}
+Each site has two sets of slots for auxiliary orbitals. Each auxiliary orbital has $2^m$ components. The sets alternate from one stage to the next. List all possible off-site blocks of the finite interpolation, combining equal edges and choosing the lexicographically positive displacement in each Hermitian pair. For a block from row $x$ to column $y$ put a separate chain along the shortest path changing coordinates in order, with auxiliary sites at both ends. Its length $\ell=|x-y|_1=\sum_j|x_j-y_j|$ is at most $CL$ for a fixed $C$. At any vertex all starts are in $G_n$ within $CL$, so there are at most $(2\lceil C\rceil+3)^d$ starts and boundedly many types per start. A fixed finite number of slots per set suffices. Sort by relative start and type at each vertex. This gives covariant assignments periodic with side $2L$, unchanged during the stage. Unused slots carry identity.
+
+\leavevmode\phantomsection\label{def:adj}On the chain use $D_{\rm ch}=I-\beta_n A_{\rm path}$, where $A_{\rm path}$ is the adjacency matrix of the $\ell+1$ vertices, tensored with identity on all $2^m$ components, and $\beta_n=2^{-n-5}$. Its lower bound is $1-2\beta_n>3/4$. Write $gI$ for the end-to-end inverse block. The geometric series counts walks and gives $g\ge\beta_n^\ell>0$. \leavevmode\phantomsection\label{def:bond}For a desired block $\lambda T$ put
+\[
+ B_{x,\rm first}=\sqrt{\lambda/g}\,I,\qquad
+ B_{y,\rm last}=-\sqrt{\lambda/g}\,T^* .
+\]
+No other physical row uses this chain. The two ends are distinct even when $\ell=1$. \leavevmode\phantomsection\label{def:blocks}With $D$ the auxiliary direct sum and $\diag_x$ retaining site-diagonal blocks, define
+\begin{equation}\label{eq:schur}
+ H=\begin{pmatrix} A&B\\B^*&D\end{pmatrix},\quad
+ A=\diag_x S+\diag_x(BD^{-1}B^*),\qquad S=A-BD^{-1}B^* .
+\end{equation}
+Indeed the $xy$ entry supplied by $-BD^{-1}B^*$ is $-(\lambda/g)g(-T)=\lambda T$. Thus $H$ uses only on-site terms and adjacent auxiliary bonds.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[fig]
+\draw[neg,dashed,->] (0,1.65)--(8,1.65) node[midway,above] {effective $\lambda T$};
+\draw[sealine] (0,1.65)--(0,0)--(8,0)--(8,1.65);
+\foreach \i in {0,...,5} \fill[sea] (1.6*\i,0) circle (2.5pt);
+\foreach \i/\lab in {0/x,8/y} \fill[rust] (\i,1.65) circle (3pt) node[above] {$\lab$};
+\node[right] at (0,.91) {$\sqrt{\lambda/g}\,I$};
+\node[left] at (8,.91) {$-\sqrt{\lambda/g}\,T^*$};
+\node at (4,.38) {$-\beta_n I$};
+\draw[<->] (0,-.45)--(8,-.45) node[midway,below] {inverse end entry $gI$};
+\end{tikzpicture}
+\caption{One effective bond. The end labels give the rows of $B$ at $x$ and $y$. Only the solid connections occur in the Hamiltonian. The diagonal correction cancels returns to the same endpoint.}\label{fig:chain}
+\end{figure}
+
+\leavevmode\phantomsection\label{def:handoff}
+At $s=1$ first disconnect all chains with $T=0$ (the zero matrix) by turning off the first end, the second being zero already. Maintain the diagonal correction throughout. Only now vary the retiring masses. On the remaining chains shrink $B$ by the square root of the scale ratio and the intended active diagonal by the ratio. Prepare the next set of slots with zero couplings by raising its internal bond strengths from zero. With their full attachments both representations give the same surviving off-diagonal at scale $\lambda_{n+1}$. Use
+\[
+ B(\vartheta)=(\cos\vartheta\, B_{\rm old},\ \sin\vartheta\, B_{\rm new}),
+ \qquad 0\le\vartheta\le\pi/2 .
+\]
+The auxiliary summands are disjoint even on coincident routes, so there are no cross terms and the two contributions have weights summing to one. Recompute the diagonal as in \eqref{eq:schur}. Zero-target chains required at the next start may have their first ends attached in $B_{\rm new}$. Turn off old internal bonds after decoupling. The operator is exactly the next initial one. Reassign slots only at identity with no couplings.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[fig]
+\foreach \x/\lab in {0/{shrink},4/{transfer},8/{release}}{
+\begin{scope}[shift={(\x,0)}]
+\node at (1.2,1.7) {\lab};
+\foreach \i in {0,...,4} {
+\fill[sea] (.6*\i,.94) circle (2pt);
+\fill[rust] (.6*\i,-.65) circle (2pt);}
+\foreach \i in {0,2.4} \fill (\i,.15) circle (2.4pt);
+\ifnum\x<8 \draw[sealine] (0,.15)--(0,.94)--(2.4,.94)--(2.4,.15);\fi
+\ifnum\x>0 \draw[neg] (0,.15)--(0,-.65)--(2.4,-.65)--(2.4,.15);\fi
+\end{scope}}
+\node[right] at (4.04,.56) {$\cos\vartheta$};
+\node[right] at (4.04,-.25) {$\sin\vartheta$};
+\node at (1.2,-1.18) {$2L$ bond};
+\node at (5.2,-1.18) {two sets of slots};
+\node at (9.2,-1.18) {next cell};
+\end{tikzpicture}
+\caption{A surviving bond joins the same physical endpoints in both representations. The factors multiply both vertical attachments only. The outer panels omit the unused internal bonds while their strengths change.}\label{fig:transfer}
+\end{figure}
+
+\begin{center}
+\small
+\begin{minipage}{\linewidth}\centering\leavevmode\phantomsection\label{def:stagechart}Stage $n$ in order. Old and new refer to the two sets of slots.\\
+\smallskip
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Operation & Spacing & Scale & Frozen classes & Slots and attachments\\
+\midrule
+Interpolate & $L$ & $\lambda_n$ & $<n$ & Old, prescribed by $a_s$\\
+Shut off & $L$ & $\lambda_n$ & $<n$ & Old, remove idle ends\\
+Mark & $2L$ & $\lambda_n$ & add $n$ & Old, survivors only\\
+Shrink & $2L$ & $\lambda_n\to\lambda_{n+1}$ & $\le n$ & Old, prepare new inside\\
+Transfer & $2L$ & $\lambda_{n+1}$ & $\le n$ & Both, cosine and sine\\
+Release & $2L$ & $\lambda_{n+1}$ & $\le n$ & New, reset old interior\\
+\bottomrule
+\end{tabular}\end{minipage}
+\end{center}
+
+\leavevmode\phantomsection\label{def:variation}
+For fixed $n$ there are finitely many $g$ and piecewise linear target blocks in the periodic list. Thus $B$ at unit scale has finite family norm and finite variation, including the shutoff, by the uniform row and column degree. Let $V_n\ge1$ bound both quantities at unit scale. Choose recursively
+\[
+ 0<\lambda_n\le\min(2^{-n-6},2^{-2n-12}V_n^{-2}),\qquad
+ \lambda_n\le\lambda_{n-1}/8\quad(n>0).
+\]
+This is possible since $V_n$ is fixed first. Thus $\sqrt{\lambda_n}V_n\le2^{-n-6}$. Shrink and transfer cost at most a constant times the adjacent bounds by monotonicity of the scalar factors. Internal bonds cost $O(\beta_n+\beta_{n+1})$ and intended diagonals $O(\lambda_n)$. Corrections have summable variation by telescoping the product, using contractivity of $\diag_x$ and
+$\|D_1^{-1}-D_2^{-1}\|\le(4/3)^2\|D_1-D_2\|$.
+This gives the asserted Lipschitz parametrization up to the limit. Every finite-stage coefficient is continuous in the finite residues and marks it uses. Uniform convergence preserves coefficient continuity.
+
+\subsection{Gap and index at finite stages}
+At each finite stage $S$ has a bounded inverse uniformly over samples, by the interpolation gap and the positive minimum of the finitely many mass scales then present. The factorization
+\[
+ H=\begin{pmatrix}I&BD^{-1}\\0&I\end{pmatrix}
+ \begin{pmatrix} S&0\\0&D\end{pmatrix}
+ \begin{pmatrix}I&0\\D^{-1}B^*&I\end{pmatrix}
+\]
+gives the gap. \leavevmode\phantomsection\label{def:decouple}For the initial index only, replace $B$ by $rB$ and $A$ by $S+r^2BD^{-1}B^*$, decreasing $r$ to zero. This auxiliary computation permits longer finite hops and keeps $S$ fixed. Finite-range operators commute with $F$ modulo compacts since for each shift the difference of the two phase multipliers tends to zero at infinity. Polynomial approximation of the spectral step on the gapped spectral set gives the same property for $P$, and norm continuity locally along gapped paths. The even compression extended on $1-P$ by a fixed spin identification is then Fredholm and norm continuous. At $r=0$ the positive block contributes nothing and \cref{l:unit} gives absolute index one, with sign $-1$ in the plane. This persists along every finite initial subpath.
+
+\subsection{A uniform estimate for the spectral projection}\label{ss:estimate}
+\leavevmode\phantomsection\label{def:cell}
+Remove detached physical diagonal summands before counting ranks. Retain the retiring rows through shutoff, then remove them before marking. The remaining operator is periodic for each residue choice with cell side $4L$ even during transfer. Write its cell Fourier matrices with the same block letters. In this representation
+\[
+ S=\lambda h',\qquad
+ \|h'\|+\|(h')^{-1}\|+\|\partial_\kappa h'\|\le C .
+\]
+Here $\partial_\kappa$ is any first cell momentum derivative. During shrink $\lambda$ is the current surviving scale. The bound follows by folding the fixed finite interpolation by bounded factors, or directly from the finite list of cell displacements, bounded coefficients and the uniform scaled gap. There are at most $N=2^m4^d$ physical rows. The norms of $B,D$ and their derivatives are bounded by row and column sums since a nearest-neighbor hop crosses at most one boundary in each direction. Positivity of $D$ bounds the negative rank by $N$: a larger negative space would intersect the auxiliary space.
+
+\leavevmode\phantomsection\label{def:contour}
+Completing the square bounds $H$ below by $-C\lambda$ for $C\ge\sup\|h'\|$. Use a rectangle with real sides at $-(C+1)\lambda,0$ and imaginary heights $\pm\lambda$. The shifted Schur complement is
+\begin{equation}\label{eq:shift}
+ S(z)=A-z-B(D-z)^{-1}B^*
+ =\lambda h'-z\big[I+BD^{-1}(D-z)^{-1}B^*\big].
+\end{equation}
+On the left $\Re S(z)\ge\lambda I$, since for $a>0$ the real part of $-z/[a(a-z)]$ is $(|z|^2-a\Re z)/(a|a-z|^2)$. \leavevmode\phantomsection\label{def:imag}On the horizontal sides use
+\[
+ \Im S(z)=-(\Im z)\big[I+B|D-z|^{-2}B^*\big].
+\]
+The same estimate suffices on the right for $|z|\ge c\lambda$. For smaller $|z|$, the bracket in \eqref{eq:shift} is uniformly bounded as $D\ge3I/4$. Choose $c$ so the perturbation times $(\lambda h')^{-1}$ has norm below $1/2$. The geometric series there and the definite bounds elsewhere give (by $|\langle v,S(z)v\rangle|\le\|v\|\|S(z)v\|$) $\|S(z)^{-1}\|\le C'/\lambda$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[fig]
+\fill[sea!7] (-5,-1.1) rectangle (0,1.1);
+\draw[->] (-5.8,0)--(3.4,0) node[right] {$\Re z$};
+\draw[->] (0,-1.6)--(0,1.75) node[right] {$\Im z$};
+\draw[sealine] (-5,-1.1) rectangle (0,1.1);
+\draw[sealine,->] (-1,1.1)--(-2.5,1.1);
+\draw[rust,very thick] (0,-.3)--(0,.3);
+\draw[sea,very thick] (-4,0)--(-.85,0);
+\node at (-2.5,.42) {negative bands};
+\node[above] at (-5,1.1) {$-(C+1)\lambda+i\lambda$};
+\draw[->,rust] (1.3,.75)--(.08,.2);
+\node[right,align=left] at (1.18,.92) {Neumann estimate\\about zero};
+\node[below] at (1.85,-.12) {$D\ge 3I/4$};
+\end{tikzpicture}
+\caption{The contour shrinks with the active scale. On the short red segment the scaled gap controls the inverse. Elsewhere the real or imaginary part suffices.}\label{fig:contour}
+\end{figure}
+
+The cancellation in the last expression of \eqref{eq:shift} must precede differentiation. All cell derivatives through order $m$ of $B,D,h'$ are bounded by the same row and column estimates, since cell displacements are bounded. Repeated differentiation of the inverse identity gives bounded derivatives of $(D-z)^{-1}$. Thus the derivatives of $S(z)$ cost $O(\lambda)$ because $|z|=O(\lambda)$. Each derivative of $S(z)^{-1}$ costs $O(1/\lambda)$, since a term with $j$ differentiated factors of $S(z)$ contains $j+1$ inverses. Block inversion gives
+\[
+ (H-z)^{-1}-\diag(0,(D-z)^{-1})=
+ \binom{I}{-(D-z)^{-1}B^*}S(z)^{-1}
+ \begin{pmatrix}I&-B(D-z)^{-1}\end{pmatrix}.
+\]
+Integrate counterclockwise with factor $-1/(2\pi i)$. The subtracted term is analytic inside. The length $O(\lambda)$ cancels the inverse scale, giving uniform operator bounds for all derivatives of $P$ through order $m$. In any one coordinate the order-$m$ forward difference quotient is a sum of $m+1$ multiples of translates of rank at most $N$. Rank at most $(m+1)N$ passes to its norm limit by minors. Thus the pure order-$m$ derivatives and $P$ itself have uniformly bounded Hilbert--Schmidt norms even as the auxiliary dimension grows.
+
+\leavevmode\phantomsection\label{def:parseval}By Parseval and $|q|^{2m}\le d^{m-1}\sum_j|q_j|^{2m}$, with $r,r'$ running over one full cell of the remaining coordinates,
+\[
+ \sum_{\substack{q\in\Z^d\\r,r'\ {\rm in\ cell}}}
+ (1+|q|^{2m})\|P_{r,r'+4Lq}\|_{\HS}^2\le C' .
+\]
+The displacement is at most $C'L(1+|q|)$. Removed summands have zero displacement cost. By stationarity the expected origin sum equals the expected average over all $(4L)^d$ starting sites in a fixed cell, canceling the factor $L^{2m}$. This proves the uniform critical moment for the genuine spectral projection.
+
+\subsection{Accumulation and the energy window}
+\leavevmode\phantomsection\label{def:mass}
+At $t_*$ the auxiliaries are identity and the physical blocks are
+$\diag_a(\lambda_{m(x)}\varepsilon_a\xi_{x,a})$, interpreted as zero for infinite lifetime. This follows uniformly since on the unfinished sites the intended diagonals, couplings, corrections and deviations of $D$ from identity all tend to zero. Almost surely all lifetimes are finite and all positive magnitudes distinct, by conditioning on the residues and using countably many pairs of atomless independent marks. Every retirement class is infinite. On $(-1/2,1/2)$ the coordinate basis gives pure point spectral type with simple eigenvalues. Zero is an accumulation point but has no eigenvector. Even after the following increase the magnitudes are at most $2/64+1/4<1/2$. Add a scalar increasing from zero to $1/4$ to every physical mass magnitude in the fixed $\Gamma_0$ sign pattern. This opens the final gap, preserving distinctness and the on-site projection almost surely. Both moment and index vanish from $t_*$ onward. Before $t_*$ the gaps supply windows empty of spectrum, so the event for these conclusions is simultaneous in time.
+
+\begin{remark}[Absolutely continuous bands approaching zero]\label{r:window}
+\leavevmode\phantomsection\label{def:folded}At the start of stage $n$ remove the frozen sites and use a cell of side $2L$. For $|e|\le4$ and large $n$, \eqref{eq:shift} at $z=\lambda_n e$, divided by $\lambda_n$, differs from folded $h-eI$ by $O(\|B\|^2)=o(1)$ uniformly, since both auxiliary inverses are bounded. At $\kappa=0$ sheets with $j$ coordinates equal to $\pi$ have positive energy $|2j-1|$, of multiplicity $2^{m-1}$ per sheet (the two signs are interchanged by an orthogonal Clifford vector). At $(\pi,\ldots,\pi)$ every positive energy equals $\sqrt{(d-1)^2+d}$. In the plane the lists are $1,1,1,3$ and four copies of $\sqrt3$.
+
+Between $e=0.9$ and $1.1$ the negative count of the shifted Schur matrix at zero momentum therefore increases by $(d+1)2^{m-1}$, also on an open set by continuity. Congruence adds only the positive block $D-z$. The interval $(0.9,1.1)\lambda_n$ has nonzero spectral projection, yet at the opposite momentum the full matrix has no energy there.
+
+\leavevmode\phantomsection\label{def:bands}To see absolute continuity on this interval, let $s$ be the maximum number of distinct eigenvalues of the active Bloch matrix $H(\kappa)$. The determinant of $(\tr H^{i+j})_{0\le i,j<s}$ is a nonzero trigonometric polynomial. Indeed this matrix is the Gram matrix of the monomials of degrees below $s$ on the eigenvalues counted with multiplicity. It is invertible exactly when there are $s$ distinct values. Its zero set is null by one-variable root counting and Fubini with induction on dimension.
+
+Off this set each distinct eigenvalue is locally analytic. A small enclosing circle gives an analytic spectral projection of constant rank, and the cluster cannot split by maximality of $s$. Its energy is the trace of the product of $H$ and that projection divided by the rank of the projection. No branch taking values in the interval can be constant on an open set, since the characteristic determinant at that energy would vanish identically, contradicting the opposite momentum test. On each connected chart some partial derivative is thus nonzero almost everywhere. Indeed a nontrivial real analytic function has null zero set by expanding in one coordinate on small boxes, applying induction to a nontrivial coefficient and using Fubini. Off these null sets the energy is a local coordinate. Countably many charts then show that every null energy set in the interval has null preimage on all branches. Its direct integral projection is zero. Restoring the detached sites preserves the nonzero absolutely continuous component. As $\lambda_n\to0$, no fixed neighborhood works for this unperturbed path.
+\end{remark}
+
+\subsection{Simplicity of point eigenvalues in a fixed interval}
+\leavevmode\phantomsection\label{def:noise}
+For $t<t_*$ put
+\[
+ g(t)=\min\{1,\inf_\omega\dist(0,\sigma(H_{t,\omega}))\},\qquad
+ \epsilon(t)=g(t)^{m+3}/8 .
+\]
+Set $\epsilon=0$ thereafter. Here $\sigma$ denotes the spectrum. The minimum modulus $\inf_{\|\psi\|=1}\|H\psi\|$ equals the spectral distance for self-adjoint $H$, so $g$ is Lipschitz, positive before $t_*$ and tends to zero. Add $\epsilon V$ with independent uniform $[-1,1]$ entries on all scalar orbitals, independent also of the other data. The family stays Lipschitz and covariant. At each prelimit time the gap remains at least $g/2$ during the straight perturbation, preserving the index.
+
+\leavevmode\phantomsection\label{def:contR}Take a common rectangle about the negative spectra with right side at zero and other sides at least one beyond the common norm bound. The resolvents $R,\widetilde R$ in the convention $(H-z)^{-1}$ have norms at most $2/g$ and differ by at most $4\epsilon/g^2$. Put $\mathcal D_j A=[X_j,A]$. All $\mathcal D_j^l H$ for $1\le l\le m$ are uniformly bounded by finite range and degree, and unchanged by the diagonal perturbation. Norm differentiation of conjugation by $e^{iuX_j}$ gives $\mathcal D_j R=-R(\mathcal D_j H)R$. Iteration gives products of at most $m+1$ resolvents separated by positive-order derivatives of $H$. Subtract by telescoping. A changed resolvent costs $4\epsilon/g^2$ and the others together cost at most $(2/g)^m$. Integration over this fixed contour gives
+\[
+ \|\mathcal D_j^m(\widetilde P-P)\|\le C\epsilon/g^{m+2}\le Cg .
+\]
+The squared Hilbert--Schmidt norm of an origin block row is at most $K$ times the squared operator norm. Its entries here carry weights $(-z_j)^m$ at displacement $z$. Summing the squared bounds over $j$ controls the $2m$-th moment of the difference, so the perturbed projection retains the uniform estimate.
+
+\leavevmode\phantomsection\label{def:rankone}Fix $t<t_*$ and one basis vector $e$. Condition on all variables except its diagonal perturbation, writing the operator as $A+v|e\rangle\langle e|$ with $v$ atomless. A repeated eigenvalue visible at $e$ has another eigenvector orthogonal to $e$, so belongs to the countable point spectrum of $A$. At a given energy two values $v,v'$ admitting visible eigenvectors $\psi,\psi'$ would give
+$(v-v')\langle\psi',e\rangle\langle e,\psi\rangle=0$
+by subtracting the mixed eigenvalue equations. Hence the conditional event has probability zero.
+
+For measurability, a repeated atom visible at $e$ is equivalent to a positive determinant of the two-vector spectral Gram matrix on a singleton for $e$ and some other basis vector. This can be tested by the existence of a positive rational lower bound for that determinant on arbitrarily short rational intervals meeting a fixed compact spectral bound. In one direction the Gram matrix increases in positive order on enlarging the singleton. In the other direction take a convergent subsequence of interval centers, enclose the intervals in shrinking neighborhoods of its limit and use continuity of the finite measures from above. This countable test permits conditioning. Union over the basis proves simplicity almost surely at this time. From $t_*$ on we already have simplicity in the stated window. This completes the proof of \cref{t:plane}. \qed
+
+\section{The chiral path with localized eigenvectors}\label{s:odd}
+\begin{proof}[Proof of \cref{t:odd}]
+\leavevmode\phantomsection\label{def:unitary}
+Use \cref{l:fold} on $G_n$ in units of $L$ without auxiliaries. Let $U$ be the lower block of $-\sgn a_s$ there and identity elsewhere. The gap and chirality give a unitary. At the end it is identity on retiring sites and the next starting unitary on survivors. On the original two-cell lattice the finite Laurent list has a common strip in complex momentum on which the spectral flattening is analytic and bounded. Indeed a single contour encloses the negative spectra a fixed distance from all real-momentum spectra. For small imaginary parts the matrix perturbation is uniformly smaller than half this distance. The resolvent series and contour integration give the assertion. The resolvent identity on the same contour gives uniform operator Lipschitz dependence on $s$. Shifting each Fourier coordinate in the direction yielding decay and absorbing the bounded cell offsets gives on active sites
+\begin{equation}\label{eq:U}
+ \|U_{xy}\|\le C e^{-c|x-y|/L}.
+\end{equation}
+There is no coupling between active and earlier retired sites.
+
+\leavevmode\phantomsection\label{def:order}
+Set $\zeta=\alpha/(1-\alpha)$ and $\lambda_n=2^{-3(n+1)}e^{-L^\zeta}$. Index plus orbitals by $j$, write $m(j)$ for the retirement time of the underlying site, and supply independent uniform $[0,1]$ marks $u_j$. On active orbitals during interpolation use the positive diagonal $D$ with entries
+\begin{equation}\label{eq:marks}
+ D_j=\lambda_n\left(1+2^{-(m(j)-n)}(1/2+u_j/4)\right).
+\end{equation}
+The added term inside the parentheses is zero for infinite lifetime. This defines continuous coefficients since truncating the lifetime gives uniform approximation at fixed stage. Freeze newly retired entries at the end of the interpolation. With $U$ fixed, linearly shrink survivors to the next prescription.
+
+Almost surely all lifetimes are finite and all marks distinct. On this single event the entries are distinct at all times. In fact the factors multiplying $2^{-(m-n)}$ lie in $[1/2,3/4]$, and $3/8<1/2$ separates adjacent classes. Within a class the same mark ordering applies at both ends of each shrink. Earlier frozen values exceed active values since $\lambda_{n+1}<\lambda_n/8$. The ordering agrees at both ends, including newly frozen sites, and every strictly positive difference stays positive under linear interpolation.
+
+\begin{figure}[ht]
+\centering\figpdf{ordering}
+\caption{One shrink in \eqref{eq:marks} for $\alpha=1/2$, with four marks in each of four classes. Class $m=0$ freezes. Both panels use $D_j/\lambda_0$. The right panel shows shrink fractions $0.985$ to $1$ and ordinates $0.045$ to $0.100$. Some distinct trajectories are closer than a line width.}\label{fig:order}
+\end{figure}
+
+\leavevmode\phantomsection\label{def:paired}
+Define the Hamiltonian by
+\begin{equation}\label{eq:paired}
+ H=-\begin{pmatrix}0&DU^*\\UD&0\end{pmatrix}.
+\end{equation}
+Only the active part varies. Interpolation and shrink have family-norm variation $\le C\lambda_n$ by the uniform Lipschitz estimate for $U$ and the diagonal bounds. \leavevmode\phantomsection\label{def:hop}For $r=|x-y|>0$ the hopping is at most $C\lambda_n e^{-cr/L}$. If $L\ge r^{1/(1+\zeta)}$ then $L^\zeta\ge r^\alpha$, and otherwise $r/L>r^\alpha$. This proves the required uniform estimate. At the limit set $U=I$ and use the frozen $D$, with zero at exceptional infinite lifetimes. Indeed the unfinished part and its final values both have norm at most $2\lambda_n$, so convergence of $H$ is uniform. Parametrize by length as before, and append addition of a common scalar from zero to $1/4$ to $D$. This preserves the ordering.
+
+\leavevmode\phantomsection\label{def:basis}For each plus basis vector $e_j$ the orthonormal pair
+\[
+ 2^{-1/2}(e_j,\ \pm Ue_j)
+ \quad\text{has energies}\quad \mp D_j .
+\]
+These pairs are complete by applying $\diag(I,U)$ to the elementary paired basis. At finite stages $D$ is bounded below by a positive constant even during shrink. At accumulation the frozen entries approach zero without attaining it almost surely. Thus the identification of the Fermi block below holds there on this event only. The eigenvectors are exponentially localized by \eqref{eq:U} and are on-site at and after the limit. This proves all spectral assertions and identifies the Fermi unitary with $U$. On every finite initial subpath $U$ varies continuously in norm and commutes with $E$ modulo compacts, by truncating the summable rows and columns in \eqref{eq:U} at each time. Thus its index is the initial one of \cref{l:unit}. At and after $t_*$ the compression is identity.
+
+\leavevmode\phantomsection\label{def:functions}
+For any Borel $f$ bounded by one, put
+$a_j=(f(-D_j)+f(D_j))/2$ and $b_j=(f(-D_j)-f(D_j))/2$. With $a,b_f$ the respective diagonals, the paired basis gives
+\[
+ f(H)=\begin{pmatrix}a&b_fU^*\\Ub_f&UaU^*\end{pmatrix}.
+\]
+For the last block at active sites, at least one of the two distances through an intermediate site is at least half the separation. Bound that exponential by $e^{-c|x-y|/(2L)}$ and sum the other on $G_n$, obtaining a constant independent of $L$. This proves \eqref{eq:U} with changed constants for all four blocks, uniformly in $f$. The entry supremum is measurable: truncate the absolutely convergent eigenvector expansion to finite sets, group equal energies, and take the supremum over a countable dense subset of the unit disk for each distinct value. Each finite assignment extends to a Borel function. The truncation error tends to zero uniformly in $f$ by Cauchy--Schwarz on the two sequences of eigenvector coefficients. If $D_j=0$, the half difference $b_j$ vanishes as required.
+
+\leavevmode\phantomsection\label{def:density}An off-site entry requires an active origin. Conditional on that event the weighted squared sum of the bounds is at most
+\[
+ C L^d\sum_{q\in\Z^d}(1+|q|)^d e^{-c'|q|}.
+\]
+Multiplication by $L^{-d}$ and addition of the bounded diagonal term prove \eqref{eq:all}, also through shrink. The limit and final segment have only on-site terms. Reducing the power to $p<d$ bounds the tail by $C(1+R)^{p-d}$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering\figpdf{tails}
+\caption{At stage starts in dimension three, the coefficient at $q$ occurs at displacement $Lq$. The origin sees it with probability $L^{-3}$. The left plot uses $M_p(U;0)$, the right the fraction of the critical moment beyond distance $R$, on a $32^3$ Fourier grid. Tail values at integer cutoffs are held to the next integer. The cutoff axis is linear near zero and logarithmic beyond $2$.}\label{fig:tails}
+\end{figure}
+
+\leavevmode\phantomsection\label{def:fm}
+Two direct calculations locate the failure of stronger hypotheses. Choose $q\ne0$ with nonzero Fourier coefficient of the initial unitary. At stage starts this coefficient contributes
+$|q|^d\|U^{\rm initial}_{0q}\|_{\HS}^2$ to $M_d(U;R)$ whenever $L|q|>R$. Such a coefficient exists since the symbol is nonconstant. In fact when $R<L$ the full $M_d(U^{\rm initial};0)$ survives in the tail, by summing over all nonzero displacements. \leavevmode\phantomsection\label{def:resheight}At $t_*$ take $y=\lambda_n$. With probability $(1-2^{-d})L^{-d}$ the origin retires at $n$. On this event the imaginary part of a plus diagonal entry of $(H-iy)^{-1}$ is
+$y/(D_j^2+y^2)\ge1/(5\lambda_n)$.
+Consequently every positive fractional power has unbounded expectation along this sequence, excluding \cite[Definition~1.1, (1)]{St}. For the full site-block norm the expectation of every positive power even tends to infinity as $y\downarrow0$, by Fatou's lemma and the infinite corresponding moment of $D_j^{-1}$.
+
+\begin{corollary}\label{c:rates}\leavevmode\phantomsection\label{def:rates}
+One path in \cref{t:odd} suffices for every $0<\alpha<1$. More generally, for any locally bounded nonnegative $\varphi(r)=o(r)$ the hopping can be bounded by $C e^{-\varphi(r)}$.
+\end{corollary}
+\begin{proof}
+For the first assertion take $\lambda_n=2^{-3(n+1)}\exp(-e^L)$. For $r>2$ either $L\ge\log r$ and $e^L\ge r$, or $r/L>r/\log r$. Thus the bound is $C\exp[-c' r/\log(2+r)]$, which implies every stated power with constants depending on the exponent. \leavevmode\phantomsection\label{def:penalty}For the second take the rate $c$ in \eqref{eq:U} and put
+\[
+ a_L=\max\{L,\sup_{r\ge0}(\varphi(r)-cr/L)\},\qquad
+ \lambda_n=2^{-4(n+1)}e^{-a_L}.
+\]
+The supremum is finite by sublinearity at infinity and local boundedness. It is nondecreasing in $L$, so the scale ratios are below $1/8$. The hopping estimate follows from $a_L+cr/L\ge\varphi(r)$. Both choices give summable scales and $L^{-d}\lambda_n^{-\nu}\to\infty$ for every $\nu>0$. The ordering uses only the ratios, and the eigenvector and moment estimates are independent of the scales.
+\end{proof}
+\section{Smooth paths}\label{s:smooth}
+\begin{proposition}\label{p:smooth}
+The paths of \cref{t:plane,t:odd,c:rates} may be taken $C^\infty$ in family norm, including the fixed-time simplicity variant.
+\end{proposition}
+\begin{proof}
+\leavevmode\phantomsection\label{def:switch}Give stage $n$ length $2^{-n-2}$, so $t_*=1/2$. Divide it equally among its elementary pieces, treating each segment of the fixed Laurent polygon separately. The number of pieces is bounded independently of $n$. In unit time on each piece use the increasing function
+\[
+ \eta(u)=\frac{\int_0^u \exp[-1/(v(1-v))]\,\dd v}
+                  {\int_0^1 \exp[-1/(v(1-v))]\,\dd v}.
+\]
+The denominator is positive. All positive derivatives vanish at both ends since the exponential dominates every inverse power.
+
+\leavevmode\phantomsection\label{def:budgets}In even dimension choose $\beta_n=2^{-5-n^2}$ before computing $V_n$ and replace $2^{-n-6}$ in both budgets $\lambda_n,\sqrt{\lambda_n}V_n$ by $2^{-6-n^2}$, retaining the ratio constraint. During shrink interpolate $\sqrt\lambda$ affinely in $\eta$ and square it for the intended scale. No derivative of a square root at a small scale is needed. In unit time each derivative of positive order $k$ of $B$ costs at most $C_k2^{-n^2}$. Indeed on affine pieces its slope before switching is bounded by the variation budget, in shrink by the initial norm, and in transfer only the trigonometric factors vary. The intended diagonal has this bound by its scale. The internal matrix has it by bounded degree and the choice of $\beta_n$. Its inverse has it by differentiating $D D^{-1}=I$ successively, since $\|D^{-1}\|\le4/3$. Products and diagonal extraction give the same bounds for the correction. In actual time these bounds become $C'_k2^{nk-n^2}$.
+
+In odd dimension differentiating the fixed separating resolvent on a polygon segment gives a uniform bound at each order for $U$, since the symbol is affine before switching, the contour distance is uniform and the cell size in coarse units is fixed. The diagonal shrink is affine before switching. All positive derivatives of $H$ in actual time are bounded by $C_k2^{nk}\lambda_n$, tending to zero for each choice of scales above (including $e^{-L^\zeta}$ for fixed $\zeta>0$).
+
+The derivatives glue at finite joins. Each positive derivative extends by zero at accumulation. Indeed integration up to that endpoint bounds the difference quotient of the continuous path by the supremum of its first derivative on the intervening interval, which tends to zero. Apply the same argument successively to the extended derivatives. Use $\eta$ again for the final scalar increase.
+
+\leavevmode\phantomsection\label{def:smoothnoise}For the optional perturbation let $g_n$ be the minimum of $g(t)$ on the closed stage $n$, positive by compactness and its gap. At the start of stage $n$ choose a positive amplitude no greater than $2^{-10-n^2}$ and than $g_j^{m+3}/8$ for every incident stage $j$. Interpolate the two endpoint amplitudes with $\eta$ over each whole stage. Extension by zero from $t_*$ is smooth by the same derivative estimates. Positivity before $t_*$ permits conditioning and the bound by $g(t)^{m+3}/8$ preserves every commutator and gap estimate.
+\end{proof}
+
+\section{Continuity and closed range}\label{s:remarks}
+\begin{remark}[The localized algebra]\label{r:gns}
+\leavevmode\phantomsection\label{def:gns}
+In \cite[Proposition~3, (41)--(42)]{P14} membership in $\mathcal A_{\rm loc}$ for an element of the weak closure means exponential first-mean coefficient decay for \emph{some} constants. The GNS norm is $\TT(AA^*)^{1/2}$. Use zero twist and sample-independent coefficients on the nontrivial product space of fair independent signs. The action is mixing by the cylinder argument above. Changing the translation convention has no effect on the sample-independent coefficients. Absolutely summable Fourier series belong even to the norm completion by truncation. The GNS norm here is normalized torus $L^2$ with Hilbert--Schmidt matrix norm.
+
+\leavevmode\phantomsection\label{def:blaschke}
+On the circle use $b_a(z)=(z-a)/(1-az)$ for $0\le a<1$, $b_1=-1$.
+The constant coefficient is $-a$ and the positive coefficients are $(1-a^2)a^{j-1}$ for $j\ge1$, with $b_0=z$. Thus each unitary has exponentially decaying coefficients. Both it and its inverse vary continuously in the given topology, including the endpoint since
+$\|b_a+1\|_2^2=(1-a)^2+1-a^2=2(1-a)$. The winding is one up to the endpoint by norm homotopy to $z$ on every compact subinterval of $[0,1)$ starting at zero. At the endpoint it is zero. For $a<1$ the critical moment is
+$(1-a^2)^2\sum_{j\ge1}ja^{2j-2}=1$.
+
+\leavevmode\phantomsection\label{def:clean}
+For the even example in the plane take the negative projection of
+\[
+ h_t=t(\sin k_1 X+\sin k_2 Y)+(w-t^2)Z,\quad 0<t\le1,
+ \qquad h_0=wZ .
+\]
+For positive $t$ the sine zeros again give a gap and the strip argument gives exponential coefficients. Homotopy to $h_1=h$ gives Chern number $-1$. At zero the projection is constant almost everywhere and has Chern number zero. Dominated convergence gives the required continuity, since only $k=0$ has zero energy at the endpoint.
+
+Even the second moments here are uniformly bounded. Near zero $\sum\sin^2 k_j\ge w$ and
+\[
+ (w-t^2)^2+t^2w=\tfrac14(w+t^2)^2+\tfrac34(w-t^2)^2 .
+\]
+Thus the length of the coefficient vector is bounded below by $c(|k|+t)^2$. On $|k|\le 3t$ its normalized derivative costs $O(1/t)$ by differentiating the vector and dividing by its length. On $3t<|k|$ in a sufficiently small ball, $w-t^2\ge c|k|^2$ by Taylor expansion. Divide by this positive mass before normalizing: the derivatives of $t\sin k_j/(w-t^2)$ cost $O(t/|k|^2)$. For a ball of radius $r_0$ the squared costs are bounded by constants times $t^{-2}(3t)^2$ and $t^2\int_{3t}^{r_0}r^{-3}\,\dd r$ respectively, counting an empty annulus as zero. Compactness controls the exterior. Parseval proves the assertion. At zero the two dispersions $\pm w$ have only finitely many critical points. Cover the complement by countably many coordinate charts using $w$ as one coordinate. Fubini gives absolutely continuous spectral measures there, and the critical set is null. This also shows why (111) alone cannot imply pure point spectral type near the Fermi energy as suggested immediately after \cite[Corollary~5.12]{P11}.
+
+In the odd pairing the factors $b_a$ and $b_a^{-1}$ follow the same topology. In the even pairing every argument is the same projection. The jumps therefore rule out joint cocycle continuity in \cite[Theorems~8(3), 11(3)]{P14}. Estimates such as \cite[(45)]{P14} with the other arguments fixed do not give joint continuity. Even multiplication on the entire algebra fails to be jointly continuous. An on-site coefficient taking value $2^{n/4}$ on a cylinder of $n$ prescribed signs and zero elsewhere has squared GNS norm $2^{-n/2}$, while its square has norm one. Uniform boundedness of the operators in the projection and unitary examples avoids this latter source of discontinuity.
+\end{remark}
+
+\begin{remark}[Closed range]\label{r:fred}
+\leavevmode\phantomsection\label{def:multiplier}
+Use $\Pi$ for the projection in \cite[Theorem~5.11]{P11}, $u$ for its fixed flux unitary and $B$ for the self-adjoint Fredholm multiplier called $Q$ there. Put $A=\Pi u\Pi+I-\Pi$. By (i) and \cite[Theorem~5.5]{P11}, $A$ is Fredholm with deterministic index at each time almost surely. If $B$ and $B\Pi$ are norm continuous then so is
+\[
+ BAB=(B\Pi)u(B\Pi)^*+B^2-(B\Pi)(B\Pi)^* .
+\]
+Indeed $B$ is invertible almost surely at any fixed parameter. Its covariant kernel projection has finite rank, so its normalized trace on growing boxes tends to zero and is bounded by the fiber size. By covariance and dominated convergence its expected origin trace vanishes. Positivity and countably many translates give zero kernel. Self-adjointness and closed range now give invertibility. Thus the sandwich has the index of $A$. Intersecting good events at the terms and limit of any converging sequence, local constancy of the Fredholm index gives eventual equality. This proves the criterion even with continuity replacing the Lipschitz bounds in (107).
+
+\leavevmode\phantomsection\label{def:multcut}For a continuous real $\phi$ vanishing only at zero, $\phi(H)$ is Fredholm exactly when zero is absent from the spectrum or is an isolated eigenvalue of finite multiplicity. In fact the kernel is the zero eigenspace. A closed range requires a positive lower bound on its orthogonal complement. At a nonisolated zero, disjoint spectral intervals away from zero but tending to it can be chosen with nonzero projections. Unit vectors in their ranges violate the bound. In the isolated case compactness of the rest of the spectrum gives it.
+
+Thus the claim in \cite[p.~42, proof of Corollary~5.12]{P11} that the range \textquotedblleft is a closed subspace\textquotedblright\ need not hold. Even a simple zero eigenvalue is insufficient, as the diagonal $0,1,1/2,\ldots$ shows. In the ergodic setting use instead independent uniform diagonal entries on $[-1,1]$. Almost surely they are distinct, none zero and infinitely many arbitrarily close to zero by independence. This gives pure point spectral type, a vanishing displacement moment and an injective multiplier with nonclosed range. Here zero belongs to the spectrum as an accumulation point, not as an eigenvalue. The constant family illustrates only the failure of the multiplier argument.
+
+\leavevmode\phantomsection\label{def:smoothcut}For the smooth cutoff flat at zero in that proof, let $\phi_\pm$ be its restrictions to the respective half-lines extended by zero. Then $B\Pi=\phi_-(H)$ and the complementary term in (112) is $\phi_+(H)^2$. The last summand printed in (112) needs a square, since both copies of the multiplier act on the complementary projection. Finite range and (110) give norm Lipschitz continuity of $H$ by row and column sums. Cut the scalar functions off smoothly outside a common larger spectral interval. For any such function $\psi$, Fourier inversion and
+$\|e^{irH}-e^{irH'}\|\le |r|\|H-H'\|$
+give Lipschitz continuity since $\int |r\widehat\psi(r)|\,\dd r<\infty$ by integration by parts. The exponential inequality follows by integrating the derivative of $e^{i(r-s)H}e^{isH'}$. Thus smoothing handles continuity. The missing hypothesis is Fredholmness.
+\end{remark}
+
+\begin{remark}[Vanishing tails are sufficient]\leavevmode\phantomsection\label{def:double}
+In the planar example take the direct sum of $H$ and its entrywise complex conjugate on the same samples. Each of the two derivations changes sign under conjugation, while $2\pi i$ is imaginary. Thus the real Chern number changes sign and the sum has index zero throughout. Yet the squared block norms and hence the moment tails double. These tails fail \eqref{eq:tail} at $t_*$ by the original jump and strong continuity. Constancy alone therefore does not imply \eqref{eq:tail}. Duplication need not preserve simplicity.
+\end{remark}
+\section{Open problems}\label{s:open}
+\begin{enumerate}
+\item Can a planar nearest-neighbor path change Chern number at bounded second moment with simple eigenvalues and pure point spectral type on one common open interval about zero? The active bands of \cref{r:window} enter every such interval. The rank-one argument controls atoms only.
+\item In odd dimension can \eqref{eq:all} hold across a jump for strictly finite hopping range? The chain construction estimates a single contour projection and gives no control of arbitrary spectral subsets of the auxiliary bands.
+\item Can the odd example have a common exponential hopping rate? At fixed spacing $L$ the estimate \eqref{eq:U} loses a factor $L$ in the exponent. No finite choice of $a_L$ in \cref{c:rates} compensates this for a linear $\varphi$ of fixed positive slope at all large $L$.
+\item Can either example be realized as a translation-equivariant function of independent identically distributed site variables? Such a factor is mixing by cylinder approximation, whereas the aligned cells require nontrivial finite transitive factors.
+\item Can either jump occur along a real analytic path in family norm? The estimates of \cref{p:smooth} give a path flat at $t_*$. Analyticity with those derivatives would force local constancy of the Hamiltonian.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+The band folding construction in \cite[\S5]{SM} and the localized basis construction in \cite{LTNB} provide the starting points for the two examples.
+
+\sloppy Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+\par\fussy
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Declaration of competing interest}
+Y. Shmalo holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is named in the funding statement above.
+
+\clearpage
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+AI agents produced the mathematics, the text, the figures and the programs of this paper under the direction of the author, in the author's research system. Sessions of OpenAI Codex (model gpt-6.3-astra) wrote the proofs, the text and the figures in separate tasks. One studied the strong invariants of the ten symmetry classes in a mobility gap, proved a first version of the results and ran the accompanying computations. A second, which had not taken part in that work, acted as a referee, checked the proofs and searched for earlier work. A third checked the claims of that report and wrote the theorems with complete proofs. A fourth wrote the paper and drew the figures. A fifth refereed a draft of the whole paper and a sixth revised it. Each session worked from the files left by the earlier ones and no session wrote to another. Sessions of Claude Sonnet 5.6 (Anthropic) wrote the task descriptions for this paper and typeset its closing sections and notation table. A further Claude Sonnet 5.6 session read and checked the final source and PDF of the paper. It had written and edited none of it.
+The pairings and index formulas are those of Prodan, Leung and Bellissard~\cite{PLB} and of Prodan and Schulz-Baldes~\cite{PS}, and the continuity theorems that the examples are measured against are those of Shapiro~\cite{Sh} and Stoiber~\cite{St}. The numerical Chern numbers in one figure use the method of Fukui, Hatsugai and Suzuki~\cite{FHS}. Those results are theirs.
+The author directed the work. The author takes full responsibility for the mathematical claims, the citations and any remaining errors.
+
+\section*{Code and data availability}
+\sloppy The proofs do not rely on computer calculation. The program that computes the data shown in the figures, the data files and the source of this paper are at \url{https://github.com/yspennstate/index-jumps-averaged-localization/releases/tag/v1}. The method of Math Brain is described, with worked examples, at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}.\par\fussy
+
+\appendix
+\section{Finite calculations}\label{s:num}
+\leavevmode\phantomsection\label{def:grid}
+For the sphere integral let $p_t=(w-t^2,t\sin k_1,\ldots,t\sin k_d)$ in dimensions two and three. The pullback of sphere volume evaluated on the coordinate frame is
+\[
+ \frac{\det[p_t,\partial_1 p_t,\ldots,\partial_d p_t]}{|p_t|^{d+1}},
+\]
+since radial terms in the differentiated normalization drop out of the determinant. We sum this on the mesh $2\pi\{0,\ldots,N-1\}^d/N$, multiply by $(2\pi/N)^d$ and divide by sphere area. The south-pole calculation still applies at $t=0.55$ since the tangent derivative there is $t^{-1}I$. The smaller $t$ concentrates the integrand.
+\begin{figure}[ht]
+\centering\figpdf{degrees}
+\caption{Absolute quadrature error for degree $-1$. The two sphere maps have different concentration scales. At mesh side 32 the largest observed error was $4.98\cdot10^{-9}$.}\label{fig:deg}
+\end{figure}
+\leavevmode\phantomsection\label{def:freq}For \cref{fig:tails} the squared matrix weight at the centered frequency $q$ is $2\sum_{j=0}^3|\widehat v_j(q)|^2$ by Pauli trace orthogonality. The discrete Fourier transform uses the normalized sum and frequencies $-16,\ldots,15$. Multiply this weight by $L^{-3}|Lq|^p$ and retain $|Lq|>R$ for the tail. The mark trajectories of \cref{fig:order} use \eqref{eq:marks} at $n=0,1$ with the same marks at both ends.
+\leavevmode\phantomsection\label{def:mesh}
+To isolate the transfer, take a surviving bond length of two in each positive coordinate direction, two sets of chains with $\beta=1/32,1/64$ and $\lambda=2\cdot10^{-6}$. The target on this lattice is $\lambda h$, so the two forward blocks before scaling are $(-Z-iX)/2,(-Z-iY)/2$. Each of four chains has three two-component orbitals. Including the physical pair gives a $26$-dimensional fiber. Place each chain in its starting cell, with Bloch factor $e^{-ik_j}$ on the physical-to-last coupling at the far end. Independent positive slots are omitted. This is a single transfer model, with no approximation of the full interpolation by a mesh of stages.
+\leavevmode\phantomsection\label{def:plaquette}For the normalized negative eigenvector $\psi(k)$ form links $u_j(k)$ by dividing $\langle\psi(k),\psi(k+\Delta_j)\rangle$ by its modulus, with $\Delta_j$ one mesh step. Use the plaquettes of Takahiro Fukui, Yasuhiro Hatsugai and Hiroshi Suzuki \cite[(7)--(9)]{FHS}, with the sign for our $2\pi i$ convention,
+\[
+ -\frac1{2\pi}\sum_k\arg\!\left(
+ u_1(k)u_2(k+\Delta_1)\overline{u_1(k+\Delta_2)u_2(k)}\right),
+ \qquad -\pi<\arg\le\pi .
+\]
+The sign reverses $1/(2\pi i)$ in the integrated curvature formula. For eleven equally spaced angles on the $8^2$ and $14^2$ meshes the largest observed absolute phase was $0.32343$ radians and the smallest link modulus was $0.92388$ before normalization. The largest observed operator norm $\|S/\lambda-h\|$ was $4.98\cdot10^{-12}$. A mesh integer alone does not identify the continuum index.
+
+\begin{figure}[ht]
+\centering\figpdf{transfer}
+\caption{Transfer in the 26-dimensional fiber on the finer mesh. The two auxiliary weights are the mesh means of the squared norms of the respective components of the occupied vector. The right panel gives the minimum modulus of the unnormalized overlaps. On both meshes the plaquette integer was $-1$ at every sampled angle, with maximum absolute discrepancy $2.22\cdot10^{-16}$.}\label{fig:links}
+\end{figure}
+
+\leavevmode\phantomsection\label{def:diagnostic}
+For a second measurement at $k=(0.7,-1.1)$ we take $\lambda=2\cdot10^{-j}$ for $j=6,7,8$ and angles $0,\pi/4,\pi/2$. Differentiating the normalized ground-state equation in either momentum coordinate gives the component of the derivative along an excited eigenvector as the corresponding matrix element of the differentiated Hamiltonian divided by the ground energy minus the excited energy. The component along the ground state drops out of the projection derivative since its coefficient is imaginary. The largest observed Hilbert--Schmidt norm was $0.619575$. The largest discrepancy against centered differences of the full projection with step $10^{-3}$ was $5.48\cdot10^{-6}$ in that norm.
+For the chiral model on a $3^3$ periodic grid, use the initial symbol and \eqref{eq:marks} with $\alpha=1/2$, assigning retirement zero away from even sites, one on even sites except $(2,2,2)$, and two there, in representatives $0,1,2$. Compare the block formula for $f(H)$ with spectral decomposition of the $108$-dimensional matrix. For the negative projection, the interval $(0.05,0.07)$ and $f(x)=e^{112ix}$, the observed Hilbert--Schmidt discrepancies were respectively $1.25$, $2.73$ and $8.64$ times $10^{-14}$. The assignment uses the indicated representatives only. It defines no dyadic action on the odd torus. These finite examples do not estimate an infinite-volume spectral type.
+
+\paragraph{Reproducibility.}
+Run \texttt{figures.py} with Python, NumPy and Matplotlib. The random seeds are 31 for \cref{fig:order} and 71 for the finite chiral calculation. The script writes the four plots and six data files, including the operator norm of $S/\lambda-h$ in \texttt{transfer.csv}. It prints residuals and checks tolerances. The values here are rounded measurements and may vary with the linear algebra library. None is used as a rigorous error bound.
+
+\begin{thebibliography}{99}
+\bibitem{ARHR}
+B.~Andrews, D.~Reiss, F.~Harper and R.~Roy,
+Localization renormalization and quantum Hall systems, \arx{2310.14074v2}.
+\bibitem{BES}
+J.~Bellissard, A.~van Elst and H.~Schulz-Baldes,
+The non-commutative geometry of the quantum Hall effect,
+\emph{J. Math. Phys.} \textbf{35} (1994), 5373--5451.
+\doi{10.1063/1.530758}. \arx{cond-mat/9411052}.
+
+\bibitem{CXWP}
+H.~N. Chan, W.~Xie, S.~L. Wong and H.~C. Po,
+Chern insulators as fixed points of entanglement renormalization, \arx{2611.37788}.
+
+\bibitem{CZG}
+S.-K. Chu, G.~Zhu and A.~V. Gorshkov,
+Entanglement renormalization circuits for chiral topological order, \arx{2304.13748}.
+
+\bibitem{FHS}
+T.~Fukui, Y.~Hatsugai and H.~Suzuki,
+Chern numbers in discretized Brillouin zone: efficient method of computing (spin) Hall conductances,
+\emph{J. Phys. Soc. Jpn.} \textbf{74} (2005), 1674--1677.
+\doi{10.1143/JPSJ.74.1674}. \arx{cond-mat/0503172}.
+
+\bibitem{GKS}
+F.~Germinet, A.~Klein and J.~H.~Schenker,
+Quantization of the Hall conductance and delocalization in ergodic Landau Hamiltonians,
+\emph{Rev. Math. Phys.} \textbf{21} (2009), 1045--1080.
+\doi{10.1142/S0129055X09003815}. \arx{0812.0392v3}.
+
+\bibitem{JGQ}
+C.-M.~Jian, Z.-C.~Gu and X.-L.~Qi,
+Momentum-space instantons and maximally localized flat-band topological Hamiltonians,
+\emph{Phys. Status Solidi RRL} \textbf{7} (2013), 154--156.
+\doi{10.1002/pssr.201206394}. \arx{1209.3861v2}.
+
+\bibitem{LNT}
+B.~Lapierre, T.~Neupert and L.~Trifunovic,
+Topologically localized insulators,
+\emph{Phys. Rev. Lett.} \textbf{129} (2022), 256401.
+\doi{10.1103/PhysRevLett.129.256401}. \arx{2110.14651}.
+
+\bibitem{LTNB}
+B.~Lapierre, L.~Trifunovic, T.~Neupert and P.~W.~Brouwer,
+Topology of ultra-localized insulators and superconductors,
+\emph{Phys. Rev. Lett.} \textbf{136} (2026), 066601.
+\doi{10.1103/37kd-thwq}. \arx{2407.07957v2}.
+
+\bibitem{P11}
+E.~Prodan,
+Disordered topological insulators: a non-commutative geometry perspective,
+\emph{J. Phys. A: Math. Theor.} \textbf{44} (2011), 113001.
+\doi{10.1088/1751-8113/44/11/113001}. \arx{1010.0595v2}.
+
+\bibitem{P14}
+E.~Prodan,
+The non-commutative geometry of the complex classes of topological insulators,
+\emph{Topol. Quantum Matter} \textbf{1} (2014), 1--16.
+\doi{10.2478/topor-2014-0001}. \arx{1402.7303v2}.
+
+\bibitem{PLB}
+E.~Prodan, B.~Leung and J.~Bellissard,
+The non-commutative $n$-th Chern number,
+\emph{J. Phys. A: Math. Theor.} \textbf{46} (2013), 485202.
+\doi{10.1088/1751-8113/46/48/485202}. \arx{1305.2425v3}.
+
+\bibitem{PS}
+E.~Prodan and H.~Schulz-Baldes,
+Non-commutative odd Chern numbers and topological phases of disordered chiral systems,
+\emph{J. Funct. Anal.} \textbf{271} (2016), 1150--1176.
+\doi{10.1016/j.jfa.2016.06.001}. \arx{1402.5002v2}.
+
+\bibitem{Sh}
+J.~Shapiro, The topology of mobility-gapped insulators,
+\emph{Lett. Math. Phys.} \textbf{110} (2020), 2703--2723.
+\doi{10.1007/s11005-020-01314-9}. \arx{1811.07997}.
+
+\bibitem{SS}
+H.~Schulz-Baldes and T.~Stoiber,
+Harmonic analysis in operator algebras and its applications to index theory and topological solid state systems, \arx{2206.07781v2}.
+
+\bibitem{SM}
+B.~Swingle and J.~McGreevy,
+Renormalization group constructions of topological quantum liquids and beyond, \arx{1407.8203}.
+
+\bibitem{St}
+T.~Stoiber, A spectral localizer approach to strong topological invariants in the mobility gap regime,
+\emph{Commun. Math. Phys.} \textbf{406} (2025), 184.
+\doi{10.1007/s00220-025-05359-6}. \arx{2410.22214}.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}
+\renewcommand{\arraystretch}{1.20}
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}@{}}
+\toprule
+Symbol or convention & Meaning & Section & Definition\\
+\midrule
+\endfirsthead
+\toprule
+Symbol or convention & Meaning & Section & Definition\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Edition convention&Page and result numbers refer to the arXiv texts in the references.&\hyperref[s:intro]{Section~\ref*{s:intro}}&\hyperref[def:quote]{page~\pageref*{def:quote}}\\
+\addlinespace[5pt]
+Regularity&Near zero at each parameter, distinguished from a common spectral window.&\hyperref[s:intro]{Section~\ref*{s:intro}}&\hyperref[def:regular]{page~\pageref*{def:regular}}\\
+\addlinespace[5pt]
+$P_t,\E,\HS$&Negative projection, expectation and Hilbert--Schmidt norm in the main assertion.&\hyperref[s:intro]{Section~\ref*{s:intro}}&\hyperref[def:leading]{page~\pageref*{def:leading}}\\
+\addlinespace[5pt]
+$d,K,\HH$&Dimension, fiber size and lattice Hilbert space.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:space]{page~\pageref*{def:space}}\\
+\addlinespace[5pt]
+$\Z,\R,\C$&Integers, real and complex scalars.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:space]{page~\pageref*{def:space}}\\
+\addlinespace[5pt]
+$\Z^d,\C^K,\ell^2$&Lattice, fiber and square-summable functions.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:space]{page~\pageref*{def:space}}\\
+\addlinespace[5pt]
+$x,y,z,j$&Sites, displacement and coordinate or orbital index as indicated.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:actions]{page~\pageref*{def:actions}}\\
+\addlinespace[5pt]
+$\Omega,\omega,\PP,\E$&Sample space, realization, probability and expectation.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:space]{page~\pageref*{def:space}}\\
+\addlinespace[5pt]
+$\theta_a,T_a$&Sample translation and lattice shift by $a$.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:actions]{page~\pageref*{def:actions}}\\
+\addlinespace[5pt]
+$A_\omega,A_{xy}$&Covariant family and row--column fiber block.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:actions]{page~\pageref*{def:actions}}\\
+\addlinespace[5pt]
+$H,H_t,t,t_*$&Hamiltonian, path value, time and gap closing.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:fam]{page~\pageref*{def:fam}}\\
+\addlinespace[5pt]
+$\|\cdot\|_{\rm fam}$&Supremum over samples of operator norm.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:fam]{page~\pageref*{def:fam}}\\
+\addlinespace[5pt]
+Gap, pure point spectral type, simple&Uniform spectral exclusion at fixed time, eigenvector span and one-dimensional eigenspaces.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:gap]{page~\pageref*{def:gap}}\\
+\addlinespace[5pt]
+$X_j,\partial_j,[A,B]$&Position, spatial derivation and commutator $AB-BA$.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:moment]{page~\pageref*{def:moment}}\\
+\addlinespace[5pt]
+$\TT,\tr,\Tr$&Trace per site, ordinary matrix trace and full Hilbert space trace.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:moment]{page~\pageref*{def:moment}}\\
+\addlinespace[5pt]
+$|\cdot|,\|\cdot\|,\|\cdot\|_{\HS}$&Euclidean length or modulus, operator norm and Hilbert--Schmidt norm.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:moment]{page~\pageref*{def:moment}}\\
+\addlinespace[5pt]
+$M_p(A;R)$&Averaged squared-kernel moment of order $p$ beyond radius $R$.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:moment]{page~\pageref*{def:moment}}\\
+\addlinespace[5pt]
+$M_2,M_d,A_{0z}$&Second and critical moments, block from column $z$ to the origin.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:moment]{page~\pageref*{def:moment}}\\
+\addlinespace[5pt]
+$c,C,C',C_d$&Positive estimate constants, subscript indicating dimension dependence.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:constants]{page~\pageref*{def:constants}}\\
+\addlinespace[5pt]
+$O,o,\asymp$&Bounded ratio, ratio tending to zero, and two-sided comparison.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:constants]{page~\pageref*{def:constants}}\\
+\addlinespace[5pt]
+$I,\id_S,A^*$&Identity, indicator of a set $S$ and adjoint.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:fermi]{page~\pageref*{def:fermi}}\\
+\addlinespace[5pt]
+$P,Q,P_t,Q_t$&Strict negative projection and flattening $2P-I$.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:fermi]{page~\pageref*{def:fermi}}\\
+\addlinespace[5pt]
+A, AIII, $J$&Unconstrained and chiral classes, on-site grading.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:grades]{page~\pageref*{def:grades}}\\
+\addlinespace[5pt]
+$\diag$&Block diagonal sum.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:grades]{page~\pageref*{def:grades}}\\
+\addlinespace[5pt]
+$U,\pm$&Lower Fermi block and the two graded sectors.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:grades]{page~\pageref*{def:grades}}\\
+\addlinespace[5pt]
+$\gamma,\gamma_j,\gamma_k,\delta_{jk}$&Index Clifford generators and Kronecker delta.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:dirac]{page~\pageref*{def:dirac}}\\
+\addlinespace[5pt]
+$a,F,E,G$&Off-lattice center, Dirac phase, positive phase projection and even spin grading.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:phase]{page~\pageref*{def:phase}}\\
+\addlinespace[5pt]
+$\R^d,v,v_j,\gamma\cdot v$&Ambient Euclidean space, a vector, its components and Clifford multiplication.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:phase]{page~\pageref*{def:phase}}\\
+\addlinespace[5pt]
+$\Ran,\ind,\cI$&Range, Fredholm index and compression index.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:index]{page~\pageref*{def:index}}\\
+\addlinespace[5pt]
+$F_{-+},\gamma_1,X,Y,Z$&Spin block from positive to negative grading and Pauli matrices fixing its sign.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:spin]{page~\pageref*{def:spin}}\\
+\addlinespace[5pt]
+Chern number, winding&Planar trace convention and signed odd pairing. Exterior products in powers of forms are implicit.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:sign]{page~\pageref*{def:sign}}\\
+\addlinespace[5pt]
+$s,\epsilon,\eta,\dist$&Base parameter, neighborhood radius, excess moment order and metric distance.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:tail]{page~\pageref*{def:tail}}\\
+\addlinespace[5pt]
+Critical tails&Local vanishing of tails at power $d$.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:tail]{page~\pageref*{def:tail}}\\
+\addlinespace[5pt]
+Nearest neighbor&Off-site entries only between adjacent lattice sites.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:planar]{page~\pageref*{def:planar}}\\
+\addlinespace[5pt]
+$\alpha,f,\|f\|_\infty$&Stretch exponent, Borel function and pointwise supremum norm.&\hyperref[s:main]{Section~\ref*{s:main}}&\hyperref[def:all]{page~\pageref*{def:all}}\\
+\addlinespace[5pt]
+$\nu_x,\delta$&Unit direction from the center and angular cube side.&\hyperref[s:stable]{Section~\ref*{s:stable}}&\hyperref[def:angle]{page~\pageref*{def:angle}}\\
+\addlinespace[5pt]
+Near and far&Pairs of direction cubes with neighboring indices, and their complement.&\hyperref[s:stable]{Section~\ref*{s:stable}}&\hyperref[def:angle]{page~\pageref*{def:angle}}\\
+\addlinespace[5pt]
+$A,D,D',B$&Extended compression, source and target projections and escaping block.&\hyperref[s:stable]{Section~\ref*{s:stable}}&\hyperref[def:defect]{page~\pageref*{def:defect}}\\
+\addlinespace[5pt]
+$K_1,K_2$&Source and target defects.&\hyperref[s:stable]{Section~\ref*{s:stable}}&\hyperref[def:defect]{page~\pageref*{def:defect}}\\
+\addlinespace[5pt]
+$r,\id_{(r,1]}$&Defect cutoff and spectral projection above it.&\hyperref[s:stable]{Section~\ref*{s:stable}}&\hyperref[def:defcut]{page~\pageref*{def:defcut}}\\
+\addlinespace[5pt]
+$\|\cdot\|_{(d)}$&Weighted mean-square kernel norm including the origin.&\hyperref[s:stable]{Section~\ref*{s:stable}}&\hyperref[def:weight]{page~\pageref*{def:weight}}\\
+\addlinespace[5pt]
+Index law&Distribution of the sample index without ergodicity.&\hyperref[s:stable]{Section~\ref*{s:stable}}&\hyperref[def:laws]{page~\pageref*{def:laws}}\\
+\addlinespace[5pt]
+$Q_n,Q,i_n,i,b$&Flattenings, their indices and the limiting escaped moment.&\hyperref[s:stable]{Section~\ref*{s:stable}}&\hyperref[def:cost]{page~\pageref*{def:cost}}\\
+\addlinespace[5pt]
+$\rho_j,n_j$&Radii and indices selected for the tail bounds.&\hyperref[s:stable]{Section~\ref*{s:stable}}&\hyperref[def:selection]{page~\pageref*{def:selection}}\\
+\addlinespace[5pt]
+$T_j,R_j$&Far commutator tail and remainder.&\hyperref[s:stable]{Section~\ref*{s:stable}}&\hyperref[def:remainder]{page~\pageref*{def:remainder}}\\
+\addlinespace[5pt]
+$C_j,C,V_j,W_j$&Escaping blocks and the two parts of their difference.&\hyperref[s:stable]{Section~\ref*{s:stable}}&\hyperref[def:corners]{page~\pageref*{def:corners}}\\
+\addlinespace[5pt]
+$r,N_r,h$&Singular threshold, count above it and discarded rank.&\hyperref[s:stable]{Section~\ref*{s:stable}}&\hyperref[def:counts]{page~\pageref*{def:counts}}\\
+\addlinespace[5pt]
+$\mathcal M,\rtimes,L^\infty$&Tracial algebra, crossed product and essentially bounded functions.&\hyperref[s:stable]{Section~\ref*{s:stable}}&\hyperref[def:peller]{page~\pageref*{def:peller}}\\
+\addlinespace[5pt]
+$\Delta_j,p,\|\cdot\|_p$&Dyadic cutoff, trace exponent and trace norm of order $p$.&\hyperref[s:stable]{Section~\ref*{s:stable}}&\hyperref[def:dyadic]{page~\pageref*{def:dyadic}}\\
+\addlinespace[5pt]
+$B^{d/p}_{p,p},\|\cdot\|_\infty$&Besov space and algebra operator norm.&\hyperref[s:stable]{Section~\ref*{s:stable}}&\hyperref[def:dyadic]{page~\pageref*{def:dyadic}}\\
+\addlinespace[5pt]
+$H_A,e_x,L^p$&Hardy corner, site projection and dual trace space.&\hyperref[s:stable]{Section~\ref*{s:stable}}&\hyperref[def:hankel]{page~\pageref*{def:hankel}}\\
+\addlinespace[5pt]
+$\bT^d,k,\dd$&Momentum torus, momentum and exterior differential.&\hyperref[s:fold]{Section~\ref*{s:fold}}&\hyperref[def:symbol]{page~\pageref*{def:symbol}}\\
+\addlinespace[5pt]
+$i,\pi,e^{ik\cdot x},k_j$&Imaginary unit, circle constant, plane wave and momentum coordinate.&\hyperref[s:fold]{Section~\ref*{s:fold}}&\hyperref[def:symbol]{page~\pageref*{def:symbol}}\\
+\addlinespace[5pt]
+Fourier convention&Positive-phase plane waves, normalized Haar measure for traces.&\hyperref[s:fold]{Section~\ref*{s:fold}}&\hyperref[def:symbol]{page~\pageref*{def:symbol}}\\
+\addlinespace[5pt]
+$\Gamma_0,\Gamma_j\ (1\le j\le d)$&Internal Clifford matrices with the mass generator first.&\hyperref[s:fold]{Section~\ref*{s:fold}}&\hyperref[def:gammas]{page~\pageref*{def:gammas}}\\
+\addlinespace[5pt]
+$X,Y,Z,\sigma_j$&Pauli triple and odd Clifford matrices on one sector.&\hyperref[s:fold]{Section~\ref*{s:fold}}&\hyperref[def:pauli]{page~\pageref*{def:pauli}}\\
+\addlinespace[5pt]
+$l$&Half of $d-1$ in odd dimension.&\hyperref[s:fold]{Section~\ref*{s:fold}}&\hyperref[def:pauli]{page~\pageref*{def:pauli}}\\
+\addlinespace[5pt]
+$w,h$&Cosine sum and nearest-neighbor generator.&\hyperref[s:fold]{Section~\ref*{s:fold}}&\hyperref[def:gammas]{page~\pageref*{def:gammas}}\\
+\addlinespace[5pt]
+$p,\rho,v,v_0,v',\deg$&Coefficient vector, length, normalized vector, mass and sine components, oriented degree.&\hyperref[s:fold]{Section~\ref*{s:fold}}&\hyperref[def:degree]{page~\pageref*{def:degree}}\\
+\addlinespace[5pt]
+$\varphi$&Polar angle from the north pole or plane rotation angle.&\hyperref[s:fold]{Section~\ref*{s:fold}}&\hyperref[def:polar]{page~\pageref*{def:polar}}\\
+\addlinespace[5pt]
+$m,\dd P$&Half the even dimension and differential of the sphere projection.&\hyperref[s:fold]{Section~\ref*{s:fold}}&\hyperref[def:evenform]{page~\pageref*{def:evenform}}\\
+\addlinespace[5pt]
+$a_s,s$&Gapped finite-range interpolation and local parameter.&\hyperref[s:fold]{Section~\ref*{s:fold}}&\hyperref[def:interp]{page~\pageref*{def:interp}}\\
+\addlinespace[5pt]
+$\chi,r,b$&Momentum cutoff, support radius and modified symbol.&\hyperref[s:fold]{Section~\ref*{s:fold}}&\hyperref[def:stereo]{page~\pageref*{def:stereo}}\\
+\addlinespace[5pt]
+$\kappa,\mu,j$&Cell momentum, Fourier sheet and cell residue.&\hyperref[s:fold]{Section~\ref*{s:fold}}&\hyperref[def:sheets]{page~\pageref*{def:sheets}}\\
+\addlinespace[5pt]
+$\otimes$&Tensor product of cell and internal operators.&\hyperref[s:fold]{Section~\ref*{s:fold}}&\hyperref[def:rotation]{page~\pageref*{def:rotation}}\\
+\addlinespace[5pt]
+$u$ (cutoff)&Scalar interpolation fraction.&\hyperref[s:fold]{Section~\ref*{s:fold}}&\hyperref[def:stereo]{page~\pageref*{def:stereo}}\\
+\addlinespace[5pt]
+$u,e_0,\tau$&First sheet vector, residue-zero vector and rescaling factor.&\hyperref[s:fold]{Section~\ref*{s:fold}}&\hyperref[def:rotation]{page~\pageref*{def:rotation}}\\
+\addlinespace[5pt]
+$g,N$&Minimum gap before approximation and order of the Fej\'er kernels.&\hyperref[s:fold]{Section~\ref*{s:fold}}&\hyperref[def:fejer]{page~\pageref*{def:fejer}}\\
+\addlinespace[5pt]
+$\N,n,L$&Nonnegative integers, stage and current spacing $2^n$.&\hyperref[s:fold]{Section~\ref*{s:fold}}&\hyperref[def:lattice]{page~\pageref*{def:lattice}}\\
+\addlinespace[5pt]
+$a_n,G_n,m(x)$&Compatible random residue, active lattice and last active stage.&\hyperref[s:fold]{Section~\ref*{s:fold}}&\hyperref[def:lattice]{page~\pageref*{def:lattice}}\\
+\addlinespace[5pt]
+$L^2(\Omega)$&Space of square-integrable functions of the disorder.&\hyperref[s:fold]{Section~\ref*{s:fold}}&\hyperref[def:lattice]{page~\pageref*{def:lattice}}\\
+\addlinespace[5pt]
+$G_{n+1},L^{-d}$&Surviving lattice and probability of an active origin before removal.&\hyperref[s:fold]{Section~\ref*{s:fold}}&\hyperref[def:survivors]{page~\pageref*{def:survivors}}\\
+\addlinespace[5pt]
+Length&Parametrizing arcs by family-norm variation.&\hyperref[s:fold]{Section~\ref*{s:fold}}&\hyperref[def:length]{page~\pageref*{def:length}}\\
+\addlinespace[5pt]
+$a,\varepsilon_a$&Scalar physical component and sign of its mass.&\hyperref[s:plane]{Section~\ref*{s:plane}}&\hyperref[def:target]{page~\pageref*{def:target}}\\
+\addlinespace[5pt]
+$S$&Prescribed Schur matrix.&\hyperref[s:plane]{Section~\ref*{s:plane}}&\hyperref[def:target]{page~\pageref*{def:target}}\\
+\addlinespace[5pt]
+$\lambda_n,\xi_{x,a}$&Even-dimensional scale and scalar mass factor.&\hyperref[s:plane]{Section~\ref*{s:plane}}&\hyperref[def:stages]{page~\pageref*{def:stages}}\\
+\addlinespace[5pt]
+$\lambda_{n+1}$&Next scale after shrinking the surviving copy.&\hyperref[s:plane]{Section~\ref*{s:plane}}&\hyperref[def:stages]{page~\pageref*{def:stages}}\\
+\addlinespace[5pt]
+$\ell,|\cdot|_1$&Route length, sum of absolute coordinates.&\hyperref[s:plane]{Section~\ref*{s:plane}}&\hyperref[def:chain]{page~\pageref*{def:chain}}\\
+\addlinespace[5pt]
+$\beta_n$&Strength of internal bonds at stage $n$.&\hyperref[s:plane]{Section~\ref*{s:plane}}&\hyperref[def:adj]{page~\pageref*{def:adj}}\\
+\addlinespace[5pt]
+$A_{\rm path},D_{\rm ch},g$&Path adjacency, single chain and inverse end entry.&\hyperref[s:plane]{Section~\ref*{s:plane}}&\hyperref[def:adj]{page~\pageref*{def:adj}}\\
+\addlinespace[5pt]
+$\lambda,T$&Current scale and unscaled oriented bond matrix.&\hyperref[s:plane]{Section~\ref*{s:plane}}&\hyperref[def:bond]{page~\pageref*{def:bond}}\\
+\addlinespace[5pt]
+$A,B,D,\diag_x$&Physical diagonal, coupling, total auxiliary matrix and site-diagonal extraction.&\hyperref[s:plane]{Section~\ref*{s:plane}}&\hyperref[def:blocks]{page~\pageref*{def:blocks}}\\
+\addlinespace[5pt]
+$D^{-1}$&Inverse on the positive auxiliary sector.&\hyperref[s:plane]{Section~\ref*{s:plane}}&\hyperref[def:blocks]{page~\pageref*{def:blocks}}\\
+\addlinespace[5pt]
+$B_{\rm old},B_{\rm new},\vartheta$&Couplings in two disjoint sets of slots and transfer angle.&\hyperref[s:plane]{Section~\ref*{s:plane}}&\hyperref[def:handoff]{page~\pageref*{def:handoff}}\\
+\addlinespace[5pt]
+Old, new&Current and incoming auxiliary slots in the six operations.&\hyperref[s:plane]{Section~\ref*{s:plane}}&\hyperref[def:stagechart]{page~\pageref*{def:stagechart}}\\
+\addlinespace[5pt]
+$V_n$&Joint bound for norm and variation at unit scale.&\hyperref[s:plane]{Section~\ref*{s:plane}}&\hyperref[def:variation]{page~\pageref*{def:variation}}\\
+\addlinespace[5pt]
+$N$&Upper bound on physical rows and occupied rank per cell.&\hyperref[s:plane]{Section~\ref*{s:plane}}&\hyperref[def:cell]{page~\pageref*{def:cell}}\\
+\addlinespace[5pt]
+$h',\partial_\kappa$&Scaled Schur symbol in the $4L$ cell and cell derivative.&\hyperref[s:plane]{Section~\ref*{s:plane}}&\hyperref[def:cell]{page~\pageref*{def:cell}}\\
+\addlinespace[5pt]
+$z,S(z),\Re$&Complex spectral variable, shifted Schur matrix and real part.&\hyperref[s:plane]{Section~\ref*{s:plane}}&\hyperref[def:contour]{page~\pageref*{def:contour}}\\
+\addlinespace[5pt]
+$\Im,|D-z|$&Imaginary part and modulus of the shifted auxiliary operator.&\hyperref[s:plane]{Section~\ref*{s:plane}}&\hyperref[def:imag]{page~\pageref*{def:imag}}\\
+\addlinespace[5pt]
+$r$ (decoupling)&Scalar used only in the initial index calculation.&\hyperref[s:plane]{Section~\ref*{s:plane}}&\hyperref[def:decouple]{page~\pageref*{def:decouple}}\\
+\addlinespace[5pt]
+$r,r',q$&Site residues and cell displacement for Parseval.&\hyperref[s:plane]{Section~\ref*{s:plane}}&\hyperref[def:parseval]{page~\pageref*{def:parseval}}\\
+\addlinespace[5pt]
+$e$&Scaled real energy in the folded bands.&\hyperref[s:plane]{Section~\ref*{s:plane}}&\hyperref[def:folded]{page~\pageref*{def:folded}}\\
+\addlinespace[5pt]
+$\diag_a$&Physical diagonal indexed by scalar components at accumulation.&\hyperref[s:plane]{Section~\ref*{s:plane}}&\hyperref[def:mass]{page~\pageref*{def:mass}}\\
+\addlinespace[5pt]
+$s,i,j$&Maximum distinct band count and exponents indexing the trace matrix.&\hyperref[s:plane]{Section~\ref*{s:plane}}&\hyperref[def:bands]{page~\pageref*{def:bands}}\\
+\addlinespace[5pt]
+$\sigma(H)$&Spectrum of the Hamiltonian.&\hyperref[s:plane]{Section~\ref*{s:plane}}&\hyperref[def:noise]{page~\pageref*{def:noise}}\\
+\addlinespace[5pt]
+$g(t),\epsilon(t),V$&Truncated minimum gap, noise amplitude and scalar diagonal disorder.&\hyperref[s:plane]{Section~\ref*{s:plane}}&\hyperref[def:noise]{page~\pageref*{def:noise}}\\
+\addlinespace[5pt]
+$R,\widetilde R,\mathcal D_j$&Resolvents before and after perturbation, and commutation with position.&\hyperref[s:plane]{Section~\ref*{s:plane}}&\hyperref[def:contR]{page~\pageref*{def:contR}}\\
+\addlinespace[5pt]
+$\widetilde P,l$&Perturbed projection and commutator order.&\hyperref[s:plane]{Section~\ref*{s:plane}}&\hyperref[def:contR]{page~\pageref*{def:contR}}\\
+\addlinespace[5pt]
+$e,v,v',\psi,\psi'$&Basis vector, scalar couplings and visible eigenvectors in the simplicity proof.&\hyperref[s:plane]{Section~\ref*{s:plane}}&\hyperref[def:rankone]{page~\pageref*{def:rankone}}\\
+\addlinespace[5pt]
+$\sgn,U$&Spectral sign and evolving chiral unitary on the active lattice, identity elsewhere.&\hyperref[s:odd]{Section~\ref*{s:odd}}&\hyperref[def:unitary]{page~\pageref*{def:unitary}}\\
+\addlinespace[5pt]
+$\zeta,\lambda_n$&Power in the scale law and odd energy scale.&\hyperref[s:odd]{Section~\ref*{s:odd}}&\hyperref[def:order]{page~\pageref*{def:order}}\\
+\addlinespace[5pt]
+$m(j),u_j,D_j,D$&Orbital retirement stage, independent mark, positive energy and diagonal matrix.&\hyperref[s:odd]{Section~\ref*{s:odd}}&\hyperref[def:order]{page~\pageref*{def:order}}\\
+\addlinespace[5pt]
+$r$&Hopping distance in the paired Hamiltonian.&\hyperref[s:odd]{Section~\ref*{s:odd}}&\hyperref[def:hop]{page~\pageref*{def:hop}}\\
+\addlinespace[5pt]
+$r^\alpha,L^\zeta$&Hopping exponent and contribution of the stage scale.&\hyperref[s:odd]{Section~\ref*{s:odd}}&\hyperref[def:hop]{page~\pageref*{def:hop}}\\
+\addlinespace[5pt]
+$e_j$&Plus basis vector.&\hyperref[s:odd]{Section~\ref*{s:odd}}&\hyperref[def:basis]{page~\pageref*{def:basis}}\\
+\addlinespace[5pt]
+$H,UD,DU^*$&Paired Hamiltonian and negatives of its off-diagonal blocks.&\hyperref[s:odd]{Section~\ref*{s:odd}}&\hyperref[def:paired]{page~\pageref*{def:paired}}\\
+\addlinespace[5pt]
+$a_j,b_j,a,b_f$&Half sum and half difference of spectral values and their diagonal operators.&\hyperref[s:odd]{Section~\ref*{s:odd}}&\hyperref[def:functions]{page~\pageref*{def:functions}}\\
+\addlinespace[5pt]
+$U^{\rm initial},q$&Initial Fermi unitary and displacement in the unscaled lattice.&\hyperref[s:odd]{Section~\ref*{s:odd}}&\hyperref[def:fm]{page~\pageref*{def:fm}}\\
+\addlinespace[5pt]
+$L^d,L^{-d}$&Critical weight and active-site probability in the moment sum.&\hyperref[s:odd]{Section~\ref*{s:odd}}&\hyperref[def:density]{page~\pageref*{def:density}}\\
+\addlinespace[5pt]
+$y,iy$&Resolvent height and imaginary spectral parameter.&\hyperref[s:odd]{Section~\ref*{s:odd}}&\hyperref[def:resheight]{page~\pageref*{def:resheight}}\\
+\addlinespace[5pt]
+$\varphi,r$&Prescribed decay exponent and distance.&\hyperref[s:odd]{Section~\ref*{s:odd}}&\hyperref[def:rates]{page~\pageref*{def:rates}}\\
+\addlinespace[5pt]
+$a_L,\nu$&Scale penalty and resolvent power.&\hyperref[s:odd]{Section~\ref*{s:odd}}&\hyperref[def:penalty]{page~\pageref*{def:penalty}}\\
+\addlinespace[5pt]
+$\eta,u,v$&Smooth switch, unit time and integration variable.&\hyperref[s:smooth]{Section~\ref*{s:smooth}}&\hyperref[def:switch]{page~\pageref*{def:switch}}\\
+\addlinespace[5pt]
+$k,C_k,C'_k$&Derivative order and constants before and after time rescaling.&\hyperref[s:smooth]{Section~\ref*{s:smooth}}&\hyperref[def:budgets]{page~\pageref*{def:budgets}}\\
+\addlinespace[5pt]
+$g_n$&Minimum truncated gap on a closed stage.&\hyperref[s:smooth]{Section~\ref*{s:smooth}}&\hyperref[def:smoothnoise]{page~\pageref*{def:smoothnoise}}\\
+\addlinespace[5pt]
+$\mathcal A_{\rm loc}$, GNS&Localized algebra and trace Hilbert norm.&\hyperref[s:remarks]{Section~\ref*{s:remarks}}&\hyperref[def:gns]{page~\pageref*{def:gns}}\\
+\addlinespace[5pt]
+$b_a,z,\|\cdot\|_2$&Circle unitary, circle variable and normalized square-integral norm.&\hyperref[s:remarks]{Section~\ref*{s:remarks}}&\hyperref[def:blaschke]{page~\pageref*{def:blaschke}}\\
+\addlinespace[5pt]
+$h_t$&Clean planar family ending at a quadratic touching when $t=0$.&\hyperref[s:remarks]{Section~\ref*{s:remarks}}&\hyperref[def:clean]{page~\pageref*{def:clean}}\\
+\addlinespace[5pt]
+$\Pi,u,B,A$&Projection, flux, Fredholm multiplier and extended flux compression.&\hyperref[s:remarks]{Section~\ref*{s:remarks}}&\hyperref[def:multiplier]{page~\pageref*{def:multiplier}}\\
+\addlinespace[5pt]
+$\phi$&Real continuous multiplier vanishing only at zero.&\hyperref[s:remarks]{Section~\ref*{s:remarks}}&\hyperref[def:multcut]{page~\pageref*{def:multcut}}\\
+\addlinespace[5pt]
+$\phi_\pm,\psi,\widehat\psi,r$&One-sided pieces, test function, Fourier transform and frequency.&\hyperref[s:remarks]{Section~\ref*{s:remarks}}&\hyperref[def:smoothcut]{page~\pageref*{def:smoothcut}}\\
+\addlinespace[5pt]
+Conjugate pair&Planar direct sum with zero net index and doubled tails.&\hyperref[s:remarks]{Section~\ref*{s:remarks}}&\hyperref[def:double]{page~\pageref*{def:double}}\\
+\addlinespace[5pt]
+$p_t,N$&Scaled sphere vector and mesh side.&\hyperref[s:num]{Section~\ref*{s:num}}&\hyperref[def:grid]{page~\pageref*{def:grid}}\\
+\addlinespace[5pt]
+$\widehat v_j(q)$&Discrete Fourier coefficient.&\hyperref[s:num]{Section~\ref*{s:num}}&\hyperref[def:freq]{page~\pageref*{def:freq}}\\
+\addlinespace[5pt]
+$\beta,\lambda$&Internal bond strength and scale in the transfer calculation.&\hyperref[s:num]{Section~\ref*{s:num}}&\hyperref[def:mesh]{page~\pageref*{def:mesh}}\\
+\addlinespace[5pt]
+$\psi(k),u_j(k),\Delta_j$&Occupied vector, normalized overlap and forward mesh step.&\hyperref[s:num]{Section~\ref*{s:num}}&\hyperref[def:plaquette]{page~\pageref*{def:plaquette}}\\
+\addlinespace[5pt]
+$\arg$&Plaquette phase in the principal branch $(-\pi,\pi]$.&\hyperref[s:num]{Section~\ref*{s:num}}&\hyperref[def:plaquette]{page~\pageref*{def:plaquette}}\\
+\addlinespace[5pt]
+Projection derivative&Derivative of the occupied spectral projection in either momentum coordinate.&\hyperref[s:num]{Section~\ref*{s:num}}&\hyperref[def:diagnostic]{page~\pageref*{def:diagnostic}}\\
+\addlinespace[5pt]
+\end{longtable}
+\end{document}
